@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -63,13 +63,17 @@ describe("CodeEditor", () => {
     expect(editable().getAttribute("aria-describedby")).toBe(hint.id);
   });
 
-  it("highlights the code with the JavaScript grammar (AC-3.1)", () => {
+  it("highlights the code with the JavaScript grammar (AC-3.1)", async () => {
     render(<CodeEditor initialCode={STARTER} />);
 
-    const keywords = [...editable().querySelectorAll(".tok-keyword")].map(
-      (node) => node.textContent,
-    );
-    expect(keywords).toEqual(["function", "return"]);
+    // CodeMirror parses in time slices, so under load the first render may not
+    // highlight the whole document yet: wait for the parser to reach the end.
+    await waitFor(() => {
+      const keywords = [...editable().querySelectorAll(".tok-keyword")].map(
+        (node) => node.textContent,
+      );
+      expect(keywords).toEqual(["function", "return"]);
+    });
   });
 
   it("reports each change with the whole code", async () => {

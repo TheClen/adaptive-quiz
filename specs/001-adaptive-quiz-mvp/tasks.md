@@ -1,8 +1,9 @@
 # Tasks 001 — Adaptive quiz (MVP)
 
-- Status: Approved (2026-11-17), T02 amended and approved (2026-11-17), T28 amended and approved (2026-11-20)
+- Status: Approved (2026-11-17), T02 amended and approved (2026-11-17), T28 amended and approved (2026-11-20), implemented (2026-12-01, release review T30)
 - Date: 2026-11-17
 - Constitution: 1.0.0
+- Checks: [checks.md](checks.md), the manual checks M1 to M5
 - Spec: [spec.md](spec.md) (Approved 2026-11-17, NFR-3 amended 2026-11-17)
 - Plan: [plan.md](plan.md) (Approved 2026-11-17)
 

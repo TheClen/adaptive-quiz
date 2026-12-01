@@ -1,8 +1,9 @@
 # Spec 001 — Adaptive quiz (MVP)
 
-- Status: Approved (2026-11-17), NFR-3 amended and approved (2026-11-17), NFR-1 amended and approved (2026-11-27)
+- Status: Approved (2026-11-17), NFR-3 amended and approved (2026-11-17), NFR-1 amended and approved (2026-11-27), implemented (2026-12-01, release review T30)
 - Date: 2026-11-17
 - Constitution: 1.0.0
+- Checks: [checks.md](checks.md), the manual checks M1 to M5
 
 This document describes **what** the adaptive quiz does and **why**. It contains no technical choices: those belong in `plan.md`, written once this spec is approved.
 

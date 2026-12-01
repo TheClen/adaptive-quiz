@@ -1,8 +1,9 @@
 # Plan 001 — Adaptive quiz (MVP)
 
-- Status: Approved (2026-11-17), §1, §3 and §4 amended and approved (2026-11-17), §14 amended and approved (2026-11-20), §4 and §14 amended and approved (2026-11-20, API entry point), §16.2 and §16.3 amended and approved (2026-11-27, M2 after the NFR-1 amendment), §8.4 amended and approved (2026-11-27, code exercise statement limit), §16.2 and §16.3 amended and approved (2026-11-27, screen reader pass of M5 not blocking), §16.3 amended and approved (2026-11-27, M2 wait under 3 s), §16.3 amended and approved (2026-12-01, M2 sessions finished with Retry), §8.4 amended and approved (2026-12-01, rationale verdict check after M1)
+- Status: Approved (2026-11-17), §1, §3 and §4 amended and approved (2026-11-17), §14 amended and approved (2026-11-20), §4 and §14 amended and approved (2026-11-20, API entry point), §16.2 and §16.3 amended and approved (2026-11-27, M2 after the NFR-1 amendment), §8.4 amended and approved (2026-11-27, code exercise statement limit), §16.2 and §16.3 amended and approved (2026-11-27, screen reader pass of M5 not blocking), §16.3 amended and approved (2026-11-27, M2 wait under 3 s), §16.3 amended and approved (2026-12-01, M2 sessions finished with Retry), §8.4 amended and approved (2026-12-01, rationale verdict check after M1), implemented (2026-12-01, release review T30)
 - Date: 2026-11-17
 - Constitution: 1.0.0
+- Checks: [checks.md](checks.md), the manual checks M1 to M5
 - Spec: [spec.md](spec.md) (Approved 2026-11-17, NFR-1 amended 2026-11-27)
 - ADRs: [0001](../../docs/adr/0001-typescript-node-over-dotnet.md), [0002](../../docs/adr/0002-serverless-on-vercel.md), [0003](../../docs/adr/0003-monorepo-pnpm-turborepo.md), [0004](../../docs/adr/0004-api-is-not-an-open-proxy.md)
 
@@ -641,6 +642,8 @@ No test calls the Anthropic API or Upstash (principle VI). The `ModelClient` and
 | NFR-7 | quiz layout | manual: check at 1024 px and 1440 px during M5 |
 
 Principle II also gets a test: the CI bundle check in [section 14](#14-deployment).
+
+Release review (T30, 2026-12-01): every row was checked against the test suite, and every listed test exists and passes. Two integration tests were missing as described and were added in that review: the route returns `generation_failed` after two exercises whose reference solution fails (AC-3.6), and every response carries a concept of the session topic (AC-5.1). The manual checks are recorded in [checks.md](checks.md).
 
 ### 16.3 Documented manual checks
 
