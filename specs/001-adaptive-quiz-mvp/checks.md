@@ -11,7 +11,7 @@ This document records the manual checks of plan §16.3. They run before the firs
 | Id | Check | Task | Status |
 | --- | --- | --- | --- |
 | M1 | Quality gate on generated questions | T18 | Not run |
-| M2 | Latency on the deployed demo | T29 | Failed twice (2026-11-27); a third run follows |
+| M2 | Latency on the deployed demo | T29 | Passed (2026-12-01), after three failed runs |
 | M3 | Visitor IP reaches the API through the rewrite | T28 | Passed (2026-11-26) |
 | M4 | Spend-limit behaviour on a test workspace | T28 | Passed (2026-11-26) |
 | M5 | Screen reader and keyboard pass | T29 | Keyboard passed (2026-11-27); screen reader partly checked, not blocking |
@@ -87,7 +87,7 @@ Covers NFR-1, as amended on 2026-11-27: a loading indicator within 200 ms of any
 
 ### Pass condition
 
-As amended on 2026-11-27 (plan §16.3): every session completes; the loading indicator appears within 200 ms; the first question is ready in a median under 8 s; with prefetch and a 10 s reading pause, the median wait after "Next question" is under 3 s (under 1 s until the second run, amended after it). The time without prefetch is recorded, with no target.
+As amended on 2026-11-27 and 2026-12-01 (plan §16.3): every session completes, the visitor pressing Retry (AC-8.1) at most once for a question that fails; the loading indicator appears within 200 ms; the first question is ready in a median under 8 s; with prefetch and a 10 s reading pause, the median wait after "Next question" is under 3 s (under 1 s until the second run, amended after it). The time without prefetch is recorded, with no target.
 
 The first run below used the original condition: a median under 5 s without prefetch, near-instant with prefetch.
 
@@ -141,6 +141,43 @@ Changes after the second run, checked locally (2026-11-27, local API):
 | About 80 words asked for a statement (limit 900); a retried draft is asked to stay under 80 % of the limit | 3 | No statement over its limit in 20 questions; an option of 223 characters and an explanation of 807 characters, both accepted on retry | 1, at its first question: Upstash did not answer within 2 s (`ai_unavailable`, fail closed as designed) | No generation failure; confirmed by the next M2 run |
 
 The Upstash timeout happened twice in local runs, both times on the first request of a session, and never on production. It is noted here, not investigated further in this task.
+
+#### Third run, with the length fixes
+
+The project owner decided to run 5 sessions (3 JavaScript, 2 React) instead of 6, so the run does not wait an extra hour for the per-IP session limit.
+
+| Date | Run by | Deployment | Topic | Sessions | Questions | Median without prefetch | First question (median) | Median wait after "Next question" (10 s pause) | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-27 | Claude Code | API production `dpl_GwTRkRLXJ8oJq2cHUQLGFBEjFbX3` (commit 6c3222d) | JavaScript | 2 completed, 1 stopped at question 10 | 29 | 10.7 s | 6.1 s | 0.84 s | Failed: a session stopped |
+| 2026-11-27 | Claude Code | Same | React | 2 completed | 20 | 12.3 s | 4.3 s | 3.70 s | Passed |
+
+Over the 49 questions: median 11.0 s without prefetch; first question 4.5 s; median wait after "Next question" 1.35 s, under the 3 s target, 26 of 44 waits under 3 s, the longest 16.9 s. The loading status appeared 4 to 6 ms after Start.
+
+Findings:
+
+- **The length fixes hold.** No statement went over its limit in 10 code exercises; an explanation of 826 characters was accepted on retry. Both React sessions completed for the first time.
+- **Two near-duplicates in a row stopped a session.** At question 10 of the third JavaScript session, both drafts were rejected as too similar to question 1 (`near-duplicate:1` twice): `generation_failed`. The page showed the error screen with Retry (AC-8.1), and the progress was kept, but the script stopped there instead of pressing Retry.
+
+Decision (project owner, 2026-12-01): a session that the visitor finishes by pressing Retry once on a failed question counts as completed (plan §16.3 amended). The near-duplicate check (AC-5.3) and the single retry per generation (NFR-3) stay as they are. The M2 script now presses Retry once, as a visitor would, and a fourth run checks the condition.
+
+#### Fourth run, a visitor pressing Retry
+
+Same deployment as the third run. 5 sessions, as decided by the project owner.
+
+| Date | Run by | Deployment | Topic | Sessions | Questions | Median without prefetch | First question (median) | Median wait after "Next question" (10 s pause) | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-01 | Claude Code | API production `dpl_GwTRkRLXJ8oJq2cHUQLGFBEjFbX3` (commit 6c3222d) | JavaScript | 3 completed, 2 of them with one Retry at question 10 | 30 | 9.6 s | 6.3 s | 0.13 s | Passed |
+| 2026-12-01 | Claude Code | Same | React | 2 completed, no Retry | 20 | 10.1 s | 5.1 s | 0.49 s | Passed |
+
+Over the 50 questions: median 9.9 s without prefetch; first question 5.4 s; median wait after "Next question" 0.13 s, 30 of 43 waits under 3 s, the longest 22.0 s. The loading status appeared within 4 ms of Start. No axe violation, horizontal overflow or focus trap at 1024 px or 1440 px.
+
+Findings:
+
+- **Every session completed.** The two Retry were both at question 10 of a JavaScript session, after two rejected drafts: `near-duplicate:5` then `field-too-long:option:236`, and `near-duplicate:5` twice. Each Retry generated the question on the first attempt.
+- **Question 10 is prone to near-duplicates.** Late in a session the avoid list is longest: 3 of the 6 JavaScript sessions of the last two runs failed there once. Making the near-duplicate retry more effective is a possible improvement, outside this task.
+- One code review failed as `invalid_output`; the feedback screen showed the review as unavailable with Retry, and the session went on (plan §10).
+
+Decision: M2 passes (plan §16.3 as amended on 2026-11-27 and 2026-12-01).
 
 
 ## M3 — Visitor IP reaches the API through the rewrite
