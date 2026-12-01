@@ -15,6 +15,9 @@
  * - `loadingMs`: for question 1, from the key press to the loading status (NFR-1).
  * - `shownMs`: from the key press on "Next question", after a reading pause, to the
  *   question's heading taking focus. This is the latency with prefetch.
+ * - `retried`: the question failed and the script pressed Retry on the error screen
+ *   (AC-8.1), once, as a visitor would. `readyMs` is then the retry's, and `shownMs`
+ *   is left out. A second failure stops the session (plan §16.3).
  *
  * Sessions alternate between 1024 and 1440 px wide (NFR-7). Every screen is
  * scanned with axe and checked for horizontal overflow, and every control is
@@ -53,8 +56,18 @@ interface QuestionRecord {
   readyMs: number;
   loadingMs?: number;
   shownMs?: number;
+  retried?: boolean;
   answeredCorrectly: boolean;
 }
+
+interface TimedQuestion {
+  response: NextQuestionResponse;
+  readyMs: number;
+  loadingMs: number;
+}
+
+/** A `next-question` request that returned an error, shown on the error screen. */
+class QuestionFailure extends Error {}
 
 interface ScreenIssue {
   screen: string;
@@ -143,7 +156,7 @@ async function timedQuestion(
   page: Page,
   press: () => Promise<void>,
   watchLoading = false,
-): Promise<{ response: NextQuestionResponse; readyMs: number; loadingMs: number }> {
+): Promise<TimedQuestion> {
   const responsePromise = page.waitForResponse(
     (response) =>
       response.url().endsWith("/api/quiz/next-question") && response.request().method() === "POST",
@@ -163,7 +176,7 @@ async function timedQuestion(
   await response.finished();
   const readyMs = performance.now() - start;
   if (!response.ok()) {
-    throw new Error(
+    throw new QuestionFailure(
       `next-question returned ${String(response.status())}: ${await response.text()}`,
     );
   }
@@ -215,6 +228,26 @@ async function answer(page: Page, question: Question, correct: boolean): Promise
   await tabTo(page, button(page, "Submit"), "Submit");
 }
 
+/**
+ * Presses Retry on the error screen of a failed question, once (AC-8.1), and
+ * returns the retried question. Any other error, or a second failure, stops the
+ * session.
+ */
+async function retryOnce(page: Page, record: SessionRecord, failure: unknown, position: number) {
+  if (!(failure instanceof QuestionFailure)) {
+    throw failure;
+  }
+  record.issues.push({
+    screen: `question ${String(position)}`,
+    issue: `retried: ${failure.message}`,
+  });
+  const retry = button(page, "Retry");
+  await retry.waitFor({ timeout: RESPONSE_TIMEOUT_MS });
+  await checkScreen(page, `error before question ${String(position)}`, record.issues);
+  await tabTo(page, retry, "Retry");
+  return timedQuestion(page, () => page.keyboard.press("Enter"));
+}
+
 async function playSession(page: Page, record: SessionRecord): Promise<void> {
   await page.goto(values.url);
   // On page load the browser keeps focus on the document; only later screens move it.
@@ -222,7 +255,15 @@ async function playSession(page: Page, record: SessionRecord): Promise<void> {
   await checkScreen(page, "home", record.issues);
 
   await tabTo(page, button(page, TOPIC_LABELS[record.topic]), "the topic button");
-  let next = await timedQuestion(page, () => page.keyboard.press("Enter"), true);
+  const start = () => page.keyboard.press("Enter");
+  let next: TimedQuestion;
+  let retried = false;
+  try {
+    next = await timedQuestion(page, start, true);
+  } catch (failure) {
+    next = await retryOnce(page, record, failure, 1);
+    retried = true;
+  }
   await waitForFocusedHeading(page, "Question 1");
   let shownMs: number | undefined;
 
@@ -236,8 +277,10 @@ async function playSession(page: Page, record: SessionRecord): Promise<void> {
       readyMs: next.readyMs,
       answeredCorrectly: correct,
       ...(position === 1 ? { loadingMs: next.loadingMs } : {}),
-      ...(shownMs === undefined ? {} : { shownMs }),
+      ...(shownMs === undefined || retried ? {} : { shownMs }),
+      ...(retried ? { retried } : {}),
     });
+    retried = false;
 
     await checkScreen(page, `question ${String(position)} (${question.kind})`, record.issues);
     await answer(page, question, correct);
@@ -264,7 +307,13 @@ async function playSession(page: Page, record: SessionRecord): Promise<void> {
     const pressed = performance.now();
     await page.keyboard.press("Enter");
     if (prefetch !== null) {
-      next = await prefetch;
+      try {
+        next = await prefetch;
+      } catch (failure) {
+        // "Next question" shows the error screen of a failed prefetch (AC-8.1).
+        next = await retryOnce(page, record, failure, position + 1);
+        retried = true;
+      }
       await waitForFocusedHeading(page, `Question ${String(position + 1)}`);
       shownMs = performance.now() - pressed;
     }
@@ -364,7 +413,10 @@ if (loading.length > 0) {
   console.log(`Loading status after Start: max ${String(Math.round(Math.max(...loading)))} ms`);
 }
 const completed = sessions.filter((session) => session.completed).length;
-console.log(`Sessions completed: ${String(completed)} of ${String(sessions.length)}`);
+const retries = questions.filter((question) => question.retried === true).length;
+console.log(
+  `Sessions completed: ${String(completed)} of ${String(sessions.length)}, with ${String(retries)} Retry`,
+);
 for (const session of sessions) {
   for (const { screen, issue } of session.issues) {
     console.log(`Issue at ${session.viewport}, ${screen}: ${issue}`);
