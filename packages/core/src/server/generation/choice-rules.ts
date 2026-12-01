@@ -39,6 +39,22 @@ function countRule(kind: ChoiceKind, draft: ChoiceDraft): RetryReason | null {
   return null;
 }
 
+/** The verdict a rationale starts with: "Correct:" or "Wrong:", in any case. */
+const RATIONALE_VERDICT = /^\s*(correct|wrong)\s*:/iu;
+
+/**
+ * Each rationale starts with the verdict of its option's `correct` flag (plan §8.4).
+ * A rationale that contradicts its flag shows the model changed its mind while
+ * writing, so the marked answer cannot be trusted (M1, 2026-12-01).
+ */
+function rationaleRule(draft: ChoiceDraft): RetryReason | null {
+  const index = draft.options.findIndex((option) => {
+    const verdict = RATIONALE_VERDICT.exec(option.rationale)?.[1]?.toLowerCase();
+    return verdict !== (option.correct ? "correct" : "wrong");
+  });
+  return index === -1 ? null : { rule: "rationale-verdict", option: index + 1 };
+}
+
 function lengthRule(draft: ChoiceDraft): RetryReason | null {
   if (draft.prompt.length > LIMITS.prompt) {
     return { rule: "field-too-long", field: "prompt", length: draft.prompt.length };
@@ -94,6 +110,7 @@ export function checkChoiceDraft(
 ): RetryReason | null {
   return (
     countRule(kind, draft) ??
+    rationaleRule(draft) ??
     lengthRule(draft) ??
     duplicateOptionRule(draft) ??
     snippetRule(topic, draft) ??

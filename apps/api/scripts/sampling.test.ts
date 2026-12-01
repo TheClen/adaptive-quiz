@@ -51,7 +51,11 @@ function prompt(index: number): string {
 }
 
 function option(text: string, correct: boolean) {
-  return { text, rationale: `Because ${text} is ${correct ? "right" : "wrong"}.`, correct };
+  return {
+    text,
+    rationale: `${correct ? "Correct" : "Wrong"}: because ${text} is ${correct ? "right" : "wrong"}.`,
+    correct,
+  };
 }
 
 /**
@@ -221,7 +225,7 @@ describe("usage and review sheet", () => {
     expect(sheet).toContain("### 1. Session A, question 1: single, level 3");
     expect(sheet).toContain("### 10. Session A, question 10");
     expect(sheet).toContain("✅");
-    expect(sheet).toContain("_Rationale:_ Because One is right.");
+    expect(sheet).toContain("_Rationale:_ Correct: because One is right.");
     expect(sheet).toContain("Reference solution:");
     expect(sheet.match(/\*\*Verdict:\*\*/gu)).toHaveLength(10);
     expect(sheet).toContain("| A | 10 | 12 | 12000 | 24000 | 0 | 0 | $0.0132 |");

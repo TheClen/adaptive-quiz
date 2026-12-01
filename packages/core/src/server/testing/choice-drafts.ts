@@ -10,10 +10,14 @@ export const validSingleDraft = {
     source: "const counter = makeCounter();\ncounter();\nconsole.log(counter());",
   },
   options: [
-    { text: "2", rationale: "Each call increments the captured variable.", correct: true },
-    { text: "1", rationale: "This ignores the first call.", correct: false },
-    { text: "undefined", rationale: "The function returns the count.", correct: false },
-    { text: "It throws a ReferenceError", rationale: "The variable is in scope.", correct: false },
+    { text: "2", rationale: "Correct: each call increments the captured variable.", correct: true },
+    { text: "1", rationale: "Wrong: this ignores the first call.", correct: false },
+    { text: "undefined", rationale: "Wrong: the function returns the count.", correct: false },
+    {
+      text: "It throws a ReferenceError",
+      rationale: "Wrong: the variable is in scope.",
+      correct: false,
+    },
   ],
   explanation:
     "The returned function closes over `count`, so each call sees the value left by the previous one.",
@@ -26,22 +30,22 @@ export const validMultipleDraft = {
   options: [
     {
       text: "A closure keeps access to variables of its outer scope",
-      rationale: "That is the definition of a closure.",
+      rationale: "Correct: that is the definition of a closure.",
       correct: true,
     },
     {
       text: "Closures capture variables, not copies of their values",
-      rationale: "Later changes to the variable are visible.",
+      rationale: "Correct: later changes to the variable are visible.",
       correct: true,
     },
     {
       text: "Closures only exist for arrow functions",
-      rationale: "Every function forms a closure.",
+      rationale: "Wrong: every function forms a closure.",
       correct: false,
     },
     {
       text: "A closure is created only when a function is returned",
-      rationale: "Any function defined in a scope closes over it.",
+      rationale: "Wrong: any function defined in a scope closes over it.",
       correct: false,
     },
   ],

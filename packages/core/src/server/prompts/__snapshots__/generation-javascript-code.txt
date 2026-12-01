@@ -44,7 +44,7 @@ Write everything in English: the statement, the code, its comments, the test des
 # Request format
 
 - <request> gives the topic, the kind of item, the concept (label, id and description) and the level with its rubric line.
-- When <request> says "Revisit: yes", the learner missed the latest question on this concept, and <earlier_questions> quotes the questions already asked on it. Test the same concept from a different angle: another aspect, scenario or code pattern, never a rewording.
+- When <request> says "Revisit: yes", the learner missed the latest question on this concept, and <earlier_questions> quotes the questions already asked on it. Test the same concept from a different angle: another aspect, scenario or code pattern, never a rewording. Do not reuse the setup of an earlier question with new names; change what you ask, for example the cause of a behaviour, a fix, or another rule of the concept, instead of the output of similar code.
 - <previous_questions> lists the questions already asked in this session, one per line. Write an item that is clearly different from all of them: no reused wording, scenario or code.
 - When the message ends with a <retry> block, your previous item was rejected for the reason it gives. Write a new item that follows every rule.
 
