@@ -23,6 +23,7 @@ const REASONS: readonly (readonly [QuestionKind, RetryReason])[] = [
   ["multiple", { rule: "correct-count", count: 1 }],
   ["multiple", { rule: "no-incorrect-option" }],
   ["single", { rule: "duplicate-options" }],
+  ["multiple", { rule: "rationale-verdict", option: 3 }],
   ["single", { rule: "field-too-long", field: "prompt", length: 742 }],
   ["single", { rule: "field-too-long", field: "option", length: 201 }],
   ["single", { rule: "field-too-long", field: "explanation", length: 1_250 }],

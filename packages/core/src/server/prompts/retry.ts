@@ -36,6 +36,8 @@ export type RetryReason =
   | { readonly rule: "correct-count"; readonly count: number }
   | { readonly rule: "no-incorrect-option" }
   | { readonly rule: "duplicate-options" }
+  /** `option` is 1-based, in the order of the draft's options. */
+  | { readonly rule: "rationale-verdict"; readonly option: number }
   /** `length` is the length of the longest value of `field` in the draft. */
   | { readonly rule: "field-too-long"; readonly field: LimitedField; readonly length: number }
   | { readonly rule: "snippet-language" }
@@ -116,11 +118,15 @@ function ruleSentence(kind: QuestionKind, reason: RetryReason): string {
     case "correct-count":
       return kind === "single"
         ? `It marked ${options(reason.count)} as correct; exactly 1 must be correct.`
-        : `It marked ${options(reason.count)} as correct; at least 2 must be correct.`;
+        : // A retry that only had to reach 2 correct options added a rewording of the
+          // first one (M1, 2026-12-01).
+          `It marked ${options(reason.count)} as correct; at least 2 must be correct. Ask about several independent facts; never add a rewording of a correct option.`;
     case "no-incorrect-option":
       return "Every option was correct; at least 1 must be incorrect.";
     case "duplicate-options":
       return "Two options had the same text.";
+    case "rationale-verdict":
+      return `The rationale of option ${n(reason.option)} did not start with the verdict of its correct flag, "Correct:" or "Wrong:". Decide the answer first, then write options, flags, rationales and explanation that agree.`;
     case "field-too-long": {
       const [name, limit] = FIELDS[reason.field];
       // Models count characters poorly: a target well under the limit leaves them room

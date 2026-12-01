@@ -1,6 +1,6 @@
 # Checks 001 — Adaptive quiz (MVP)
 
-- Date: 2026-11-19, updated 2026-11-27
+- Date: 2026-11-19, updated 2026-12-01
 - Plan: [plan.md](plan.md), [section 16.3](plan.md#163-documented-manual-checks)
 - Tasks: [tasks.md](tasks.md) (M1 in T18, M3 and M4 in T28, M2 and M5 in T29)
 
@@ -10,7 +10,7 @@ This document records the manual checks of plan §16.3. They run before the firs
 
 | Id | Check | Task | Status |
 | --- | --- | --- | --- |
-| M1 | Quality gate on generated questions | T18 | Not run |
+| M1 | Quality gate on generated questions | T18 | Passed (2026-12-01), React after prompt tuning |
 | M2 | Latency on the deployed demo | T29 | Passed (2026-12-01), after three failed runs |
 | M3 | Visitor IP reaches the API through the rewrite | T28 | Passed (2026-11-26) |
 | M4 | Spend-limit behaviour on a test workspace | T28 | Passed (2026-11-26) |
@@ -57,19 +57,44 @@ One row per run and topic.
 
 | Date | Run by | Commit | Model | Topic | Defective (of 30) | Failed positions | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | |
+| 2026-12-01 | Claude Code (sample, pre-check), project owner (verdicts) | 5453edc | Claude Haiku 5.5 | JavaScript | 1 | 0 | Passed |
+| 2026-12-01 | Same | 5453edc | Claude Haiku 5.5 | React | 3 | 0 | Failed |
+| 2026-12-01 | Same | 5453edc with the prompt tuning below, uncommitted (branch `001/T18-m1-prompt-tuning`) | Claude Haiku 5.5 | React | 0 | 1, generated on the visitor's Retry | Passed |
 
 Defective questions (sheet number, checklist item, short reason):
 
-- None recorded yet.
+- First run, 2026-12-01 (sheet `m1-2026-12-01T10-48-34-956Z.md`):
+  - JavaScript 1, items 1 and 2: the marked answer is wrong. `break` closes the generator, so the output is `1, then []`; the explanation corrects itself halfway ("Wait: that closes it"), and the rationale of the marked option says "Wrong".
+  - React 2, item 2: two correct options describe the same render in other words. The first draft had one correct option (`correct-count`), and the retry added a rewording of it.
+  - React 7, item 6: the revisit asks the same question as React 5 (two components call `useCounter`, one is clicked, what does the other show), with renamed components.
+  - React 11, item 2: the question says "and the component re-renders", while the correct answer is that it does not re-render. The rationale of the correct option says "This is wrong in the details".
+  - Borderline, counted as OK: JavaScript 26, a revisit close to JavaScript 25 (`substring` and `slice`) that adds the clamping of negative indices; JavaScript 24, labelled level 5 but closer to level 3 or 4.
+- Second run, React only, 2026-12-01 (sheet `m1-2026-12-01T11-06-12-104Z.md`): none.
+  - Borderline, counted as OK: React 13, a revisit close to React 12 (both rest on `useState` replacing rather than merging, for a nested object and then a top-level field); React 4, whose fifth test description says it checks an unknown action type while the test only checks `remove`.
+  - Minor slips, not defects: React 1 omits `import { useState }`; React 10 has a typo.
 
 Measured usage and cost (from the script's output):
 
 | Date | Topic | Mean model calls per session | Mean input tokens | Mean output tokens | Mean cost per session | Estimate |
 | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | $0.02 |
+| 2026-12-01 | JavaScript | 12.7 | 4,819 | 19,851 | $0.0112 | $0.02 |
+| 2026-12-01 | React | 13.0 | 6,509 | 23,363 | $0.0129 | $0.02 |
+| 2026-12-01, second run | React | 13.7 | 6,933 | 26,474 | $0.0146 | $0.02 |
 
-Decision: not taken yet.
+The first run generated all 60 questions (5 after the automatic retry), with a median generation time of 8.7 s for JavaScript and 9.9 s for React. Input tokens exclude the cached system prompt (11,900 to 17,900 tokens read from the cache per session).
+
+Decision (project owner, 2026-12-01): React fails the gate with 3 defective questions. The prompts are tuned, as this section requires, and plan §8.4 is amended with a new domain rule:
+
+- each option's rationale starts with `Correct:` or `Wrong:`, and a draft whose prefix disagrees with the option's `correct` flag is rejected and retried (JavaScript 1, React 11);
+- the options of a multiple-choice question make different claims, and its question has several independent true statements (React 2); the retry after a `correct-count` rejection says not to add a rewording of a correct option;
+- the question states only facts that are true of the code and never assumes an outcome that the answer contradicts (React 11);
+- a revisit changes what it asks and does not reuse the scenario of the earlier question (React 7).
+
+The React topic runs again after these changes.
+
+The second React run generated all 30 questions: 4 after the automatic retry, and one position (session C, question 9) that failed twice as `near-duplicate` and was generated on the visitor's Retry, as M2 accepts. The median generation time was 10.5 s. The rationale verdict check rejected no draft: every rationale had the prefix of its flag. Every multiple-choice question asked for true statements, no question assumed an outcome its answer denies, and every revisit changed its angle.
+
+Decision (project owner, 2026-12-01): M1 passes. JavaScript passed the first run with 1 defective question, React the second run with none. The measured cost, $0.011 to $0.015 per session, confirms the estimate of about $0.02 (plan §8.1), so generation stays on Claude Haiku 5.5. The JavaScript sample predates the tuning; the tuning only adds rules and a check, and applies to both topics.
 
 ## M2 — Latency on the deployed demo
 

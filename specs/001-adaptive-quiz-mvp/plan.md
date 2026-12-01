@@ -1,6 +1,6 @@
 # Plan 001 — Adaptive quiz (MVP)
 
-- Status: Approved (2026-11-17), §1, §3 and §4 amended and approved (2026-11-17), §14 amended and approved (2026-11-20), §4 and §14 amended and approved (2026-11-20, API entry point), §16.2 and §16.3 amended and approved (2026-11-27, M2 after the NFR-1 amendment), §8.4 amended and approved (2026-11-27, code exercise statement limit), §16.2 and §16.3 amended and approved (2026-11-27, screen reader pass of M5 not blocking), §16.3 amended and approved (2026-11-27, M2 wait under 3 s), §16.3 amended and approved (2026-12-01, M2 sessions finished with Retry)
+- Status: Approved (2026-11-17), §1, §3 and §4 amended and approved (2026-11-17), §14 amended and approved (2026-11-20), §4 and §14 amended and approved (2026-11-20, API entry point), §16.2 and §16.3 amended and approved (2026-11-27, M2 after the NFR-1 amendment), §8.4 amended and approved (2026-11-27, code exercise statement limit), §16.2 and §16.3 amended and approved (2026-11-27, screen reader pass of M5 not blocking), §16.3 amended and approved (2026-11-27, M2 wait under 3 s), §16.3 amended and approved (2026-12-01, M2 sessions finished with Retry), §8.4 amended and approved (2026-12-01, rationale verdict check after M1)
 - Date: 2026-11-17
 - Constitution: 1.0.0
 - Spec: [spec.md](spec.md) (Approved 2026-11-17, NFR-1 amended 2026-11-27)
@@ -363,6 +363,7 @@ Prompts are built by pure functions in `core/server/prompts`, snapshot-tested.
    - Single choice: exactly 4 options, exactly 1 correct. Multiple choice: 4 to 6 options, at least 2 correct, at least 1 incorrect.
    - Option texts are distinct after normalisation; field lengths are within limits (prompt 600, code exercise statement 900, option 200, explanation 800, code 2,000 characters). A code exercise's statement says what the function receives and returns, with an example; at high levels it did not fit in 600 characters (M2, 2026-11-27).
    - Snippet language is `javascript`, or `jsx` for React.
+   - **Rationale verdict.** Each option's rationale starts with `Correct:` or `Wrong:`, and the prefix matches the option's `correct` flag. A mismatch shows that the model changed its mind while writing, so the marked answer cannot be trusted (M1, 2026-12-01).
    - **Near-duplicate check (AC-5.3).** The normalised stem (lowercase, punctuation and whitespace collapsed) is compared with every previous stem using word-trigram Jaccard similarity. A score of 0.6 or more rejects the draft.
 3. **Code exercise checks.**
    - Static checks on starter code and reference solution: reject `import`, `export`, `require(`, JSX tags, hook calls (`use[A-Z]…(`), `React.`, `document`, `window`, `fetch`, `setTimeout`, `async`, `await`, `Math.random`, `Date.now` (AC-3.7).
@@ -373,7 +374,7 @@ Prompts are built by pure functions in `core/server/prompts`, snapshot-tested.
 
 If step 1, 2 or 3 fails, one retry is made (D4). If the retry also fails, the route returns `generation_failed` and the front-end offers a retry (AC-8.1). A rejected draft never reaches the client.
 
-Semantic correctness (is the marked answer really right?) cannot be proven mechanically for choice questions. It is covered by the prompt rules, adaptive thinking, the per-option rationales and quality gate M1.
+Semantic correctness (is the marked answer really right?) cannot be proven mechanically for choice questions. It is covered by the prompt rules, adaptive thinking, the per-option rationales, the rationale verdict check above and quality gate M1.
 
 ## 9. Code exercises
 

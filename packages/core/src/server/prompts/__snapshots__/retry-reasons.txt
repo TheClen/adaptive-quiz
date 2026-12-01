@@ -36,7 +36,7 @@ Write a new item that follows every rule.
 
 --- multiple {"rule":"correct-count","count":1}
 <retry>
-Your previous item was rejected. It marked 1 option as correct; at least 2 must be correct.
+Your previous item was rejected. It marked 1 option as correct; at least 2 must be correct. Ask about several independent facts; never add a rewording of a correct option.
 Write a new item that follows every rule.
 </retry>
 
@@ -49,6 +49,12 @@ Write a new item that follows every rule.
 --- single {"rule":"duplicate-options"}
 <retry>
 Your previous item was rejected. Two options had the same text.
+Write a new item that follows every rule.
+</retry>
+
+--- multiple {"rule":"rationale-verdict","option":3}
+<retry>
+Your previous item was rejected. The rationale of option 3 did not start with the verdict of its correct flag, "Correct:" or "Wrong:". Decide the answer first, then write options, flags, rationales and explanation that agree.
 Write a new item that follows every rule.
 </retry>
 

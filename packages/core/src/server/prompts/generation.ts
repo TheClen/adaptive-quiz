@@ -65,9 +65,12 @@ function choiceRules(topic: TopicId, kind: "single" | "multiple"): string {
   const snippet = `Add a snippet when the question is about code, and none otherwise. Its language is "javascript"${topic === "react" ? ', or "jsx" when it contains JSX' : ""}.`;
   const shared = [
     'Option texts are distinct. Never use "all of the above" or "none of the above".',
-    "For each option, write a one-sentence rationale that says why it is correct or wrong.",
+    // A rationale that contradicts its flag showed a model changing its mind while
+    // writing; the prefix lets the server reject it (plan §8.4, M1 2026-12-01).
+    'For each option, write a one-sentence rationale that starts with "Correct:" or "Wrong:" and says why. Decide the answer before you write the options: the prefix, the option\'s correct flag and the explanation always agree.',
     snippet,
     'With a snippet, write the snippet first, then a question about that exact snippet: every variable, function and call the question names appears in the snippet. The learner sees the question before the snippet, so refer to it as "the snippet" or "this code", never "above".',
+    "The question states only facts that are true of the code. It never assumes an outcome, such as a re-render or an error, that the correct answer denies.",
   ];
   return kind === "single"
     ? section(
@@ -84,6 +87,8 @@ function choiceRules(topic: TopicId, kind: "single" | "multiple"): string {
         "Multiple-choice rules",
         bullets([
           "Write 4 to 6 options. At least 2 are correct and at least 1 is incorrect.",
+          'Ask for statements that are true, such as "Which statements about this code are true?", where several independent statements hold. Never ask a question that has a single answer, such as "What does this code print?".',
+          "Each option makes a claim of its own. No option restates another one in other words, so no two correct options describe the same fact.",
           "Each option is true or false on its own: an expert can judge it without comparing it with the others.",
           "Do not say in the question how many options are correct.",
           "The incorrect options are plausible to a learner but clearly wrong to an expert.",
@@ -146,7 +151,7 @@ function requestFormat(): string {
     "Request format",
     bullets([
       "<request> gives the topic, the kind of item, the concept (label, id and description) and the level with its rubric line.",
-      'When <request> says "Revisit: yes", the learner missed the latest question on this concept, and <earlier_questions> quotes the questions already asked on it. Test the same concept from a different angle: another aspect, scenario or code pattern, never a rewording.',
+      'When <request> says "Revisit: yes", the learner missed the latest question on this concept, and <earlier_questions> quotes the questions already asked on it. Test the same concept from a different angle: another aspect, scenario or code pattern, never a rewording. Do not reuse the setup of an earlier question with new names; change what you ask, for example the cause of a behaviour, a fix, or another rule of the concept, instead of the output of similar code.',
       "<previous_questions> lists the questions already asked in this session, one per line. Write an item that is clearly different from all of them: no reused wording, scenario or code.",
       "When the message ends with a <retry> block, your previous item was rejected for the reason it gives. Write a new item that follows every rule.",
     ]),

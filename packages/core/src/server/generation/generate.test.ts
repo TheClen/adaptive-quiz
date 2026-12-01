@@ -18,8 +18,8 @@ import type { ChoiceKind } from "./choice-rules.js";
 import { ChoiceDraft, type ChoiceOptionDraft } from "./drafts.js";
 import { generateQuestion, MAX_GENERATION_ATTEMPTS } from "./generate.js";
 
-const wrong = (text: string) => ({ text, rationale: "Wrong.", correct: false });
-const right = (text: string) => ({ text, rationale: "Right.", correct: true });
+const wrong = (text: string) => ({ text, rationale: "Wrong: no.", correct: false });
+const right = (text: string) => ({ text, rationale: "Correct: yes.", correct: true });
 
 /** The state that asks for a question of `kind`. */
 const STATES = {
@@ -118,6 +118,34 @@ const BROKEN: readonly BrokenCase[] = [
     kind: "multiple",
     draft: withOptions("multiple", [...multiple, { ...nth(multiple, 3), correct: false }]),
     reason: { rule: "duplicate-options" },
+  },
+  {
+    name: "correct option whose rationale says it is wrong",
+    kind: "single",
+    draft: withOptions("single", [
+      { ...nth(single, 0), rationale: "Wrong: the first call is ignored." },
+      ...single.slice(1),
+    ]),
+    reason: { rule: "rationale-verdict", option: 1 },
+  },
+  {
+    name: "incorrect option whose rationale says it is correct",
+    kind: "multiple",
+    draft: withOptions("multiple", [
+      ...multiple.slice(0, 3),
+      { ...nth(multiple, 3), rationale: "Correct: any function closes over its scope." },
+    ]),
+    reason: { rule: "rationale-verdict", option: 4 },
+  },
+  {
+    name: "rationale without a verdict",
+    kind: "multiple",
+    draft: withOptions("multiple", [
+      nth(multiple, 0),
+      { ...nth(multiple, 1), rationale: "Later changes to the variable are visible." },
+      ...multiple.slice(2),
+    ]),
+    reason: { rule: "rationale-verdict", option: 2 },
   },
   {
     name: "oversized prompt",
