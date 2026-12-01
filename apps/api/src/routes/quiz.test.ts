@@ -14,6 +14,7 @@ import {
   javascriptCodeState,
   MemoryRateLimiter,
   multipleChoiceState,
+  reactCodeState,
   reviewRequest,
   singleChoiceState,
   TEST_SIGNING_SECRET,
@@ -21,6 +22,7 @@ import {
   validCodeReviewDraft,
   validJavaScriptCodeDraft,
   validMultipleDraft,
+  validReactCodeDraft,
   validSingleDraft,
 } from "@ai-in-learning/core/server/testing";
 import {
@@ -28,6 +30,7 @@ import {
   type CodeReviewRequest,
   CodeReviewResponse,
   type ErrorCode,
+  isConceptOfTopic,
   NextQuestionResponse,
   SUBMITTED_CODE_MAX_LENGTH,
   type SessionState,
@@ -157,6 +160,22 @@ describe("POST /api/quiz/next-question", () => {
       expect(body.position).toBe(2);
       expect(body.level).toBe(levelHistory(state.answers).at(-1));
     });
+
+    it.each([
+      ["a JavaScript choice question", singleChoiceState, validSingleDraft],
+      ["a JavaScript code exercise", javascriptCodeState, validJavaScriptCodeDraft],
+      ["a React code exercise", reactCodeState, validReactCodeDraft],
+    ] as const)(
+      "returns a concept of the session topic for %s (AC-5.1)",
+      async (_, state, draft) => {
+        const { app } = setup([{ output: draft }]);
+        const response = await post(app, { state });
+
+        expect(response.status).toBe(200);
+        const body = NextQuestionResponse.parse(await response.json());
+        expect(isConceptOfTopic(state.topic, body.conceptId)).toBe(true);
+      },
+    );
 
     it("returns a signed code exercise at position 4", async () => {
       const { app } = setup([{ output: validJavaScriptCodeDraft }]);
@@ -350,6 +369,24 @@ describe("POST /api/quiz/next-question", () => {
       expect(model.callCount).toBe(2);
       expect(lines).toMatchObject([
         { outcome: "generation_failed", attempts: 2, rejections: ["option-count:3", "refusal"] },
+      ]);
+    });
+
+    it("returns generation_failed after two exercises whose reference solution fails (AC-3.6)", async () => {
+      const unsolvable = { ...validJavaScriptCodeDraft, referenceSolution: overwritingGroupBy };
+      const { app, model, lines } = setup([{ output: unsolvable }, { output: unsolvable }]);
+
+      await expectApiError(await post(app, { state: javascriptCodeState }), "generation_failed");
+      expect(model.callCount).toBe(2);
+      expect(lines).toMatchObject([
+        {
+          outcome: "generation_failed",
+          attempts: 2,
+          rejections: [
+            expect.stringMatching(/^reference-failed/),
+            expect.stringMatching(/^reference-failed/),
+          ],
+        },
       ]);
     });
   });
