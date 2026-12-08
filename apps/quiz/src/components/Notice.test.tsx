@@ -25,4 +25,16 @@ describe("Notice", () => {
     expect(container.firstElementChild?.getAttribute("data-tone")).toBe("danger");
     expect(screen.getByText("Something went wrong.")).toBeDefined();
   });
+
+  it("announces its words when it is an alert", () => {
+    render(
+      <Notice tone="danger" role="alert">
+        The AI service is not responding. Try again.
+      </Notice>,
+    );
+
+    expect(screen.getByRole("alert").textContent).toBe(
+      "The AI service is not responding. Try again.",
+    );
+  });
 });
