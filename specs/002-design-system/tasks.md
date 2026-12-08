@@ -1,10 +1,10 @@
 # Tasks 002 — Visual design system
 
-- Status: Approved (2026-12-08), T01 amended and approved (2026-12-08, font subsets), implemented (2026-12-08, checks V1 and V2 in T05)
+- Status: Approved (2026-12-08), T01 amended and approved (2026-12-08, font subsets), implemented (2026-12-08, checks V1 and V2 in T05), T06 added and approved (2026-12-08, home topic cards)
 - Date: 2026-12-08
 - Constitution: 1.0.0
-- Spec: [spec.md](spec.md) (Approved 2026-12-08)
-- Plan: [plan.md](plan.md) (Approved 2026-12-08)
+- Spec: [spec.md](spec.md) (Approved 2026-12-08, AC-1.5 added and approved 2026-12-08)
+- Plan: [plan.md](plan.md) (Approved 2026-12-08, §7.1 added and approved 2026-12-08)
 
 This document splits the approved plan into small tasks. Each task is independently verifiable and ships as one pull request.
 
@@ -13,7 +13,7 @@ This document splits the approved plan into small tasks. Each task is independen
 - The conventions of [tasks 001](../001-adaptive-quiz-mvp/tasks.md#conventions) apply. Branch names use this spec's number: `002/T<nn>-<short-name>`, for example `002/T02-theme`. Commit subjects end with `(002/T<nn>)`.
 - **Done** means: every item under "Done when" is true, `pnpm turbo lint typecheck test build` passes, the end-to-end suite passes, and CI is green.
 - **The design reference** is [`design-reference/`](design-reference/) (plan §3). Each task reproduces it in the app's CSS Modules and never imports its files.
-- **The app's text does not change** (AC-1.2). A pull request that changes the text, role or accessible name in an existing test assertion must say why in its description. The only acceptable reason is the theme control.
+- **The app's text does not change** (AC-1.2). A pull request that changes the text, role or accessible name in an existing test assertion must say why in its description. The only acceptable reasons are the theme control and, in T06, the topic button names of AC-1.5.
 - **Every screen is checked in both themes** from T02 on.
 
 ## Overview
@@ -25,13 +25,14 @@ This document splits the approved plan into small tasks. Each task is independen
 | T03 | Shared components restyled | T02 |
 | T04 | Feedback and summary restyled | T03 |
 | T05 | Home and error screens, manual checks, release | T04 |
+| T06 | Home topic cards (AC-1.5) | T05 |
 
 ```mermaid
 flowchart LR
-  T01 --> T02 --> T03 --> T04 --> T05
+  T01 --> T02 --> T03 --> T04 --> T05 --> T06
 ```
 
-The tasks run one after the other. T03 and T04 touch different files but share the button and notice styles of T03, and T05 needs every screen finished for its manual checks.
+The tasks run one after the other. T03 and T04 touch different files but share the button and notice styles of T03, and T05 needs every screen finished for its manual checks. T06 was added after T05, by the amendment for AC-1.5.
 
 ---
 
@@ -134,16 +135,38 @@ The tasks run one after the other. T03 and T04 touch different files but share t
   - 👤 the project owner runs V1 and V2 on the preview deployment, and both pass (AC-1.1, AC-3.2, NFR-3);
   - the results are recorded in `checks.md`.
 
+### T06 — Home topic cards
+
+- **Depends on:** T05
+- **Plan:** §7.1, §11.2
+- **Covers:** AC-1.5, AC-1.1 for the home screen; 👤 manual check V1 on the home screen
+- **Deliverables:**
+  - new `src/components/TopicBadge.tsx`, with its CSS Module and test: the topic's name in a pill of its topic colour; `SessionHeader` moves to it, with its text unchanged;
+  - `src/app/topics.ts`: four highlighted concepts per topic, each a concept id typed against the catalogue of `core` with the words the sentence uses, and a function that builds the sentence with "and N more concepts" from the catalogue;
+  - `Home`:
+    - the eyebrow "10 questions · levels 1 to 5", built from `SESSION_LENGTH`, `MIN_LEVEL` and `MAX_LEVEL`;
+    - one card per topic on `surface`, with an `h3` holding the `TopicBadge`, the sentence in `small` and `ink-muted`, and the primary button "Start JavaScript" or "Start React";
+    - the topic colour dot of the buttons removed;
+  - the unit and end-to-end tests that find the topic buttons by "JavaScript" or "React" moved to "Start JavaScript" and "Start React";
+  - `checks.md`: a new V1 row for the home screen;
+  - after V1 passes, the status lines of the spec, plan and tasks record that AC-1.5 is implemented.
+- **Done when:**
+  - a unit test of `topics.ts` shows four distinct highlighted concepts per topic, and a count equal to the topic's concepts in the catalogue minus four;
+  - a component test of `Home` shows the eyebrow, one card per topic with its `h3` and sentence, and the two "Start" buttons, each starting a session on its topic;
+  - no other text, role or name assertion changes, and the axe scans pass in both themes;
+  - 👤 the project owner runs V1 on the home screen, in both themes at 1024 px and 1440 px, and it passes; the result is recorded in `checks.md`.
+
 ---
 
 ## Traceability
 
 | Criterion | Tasks |
 | --- | --- |
-| AC-1.1 | T01, T03, T04, T05 (V1) |
-| AC-1.2 | T01 to T05 (existing tests unchanged) |
+| AC-1.1 | T01, T03, T04, T05 (V1), T06 (V1, home) |
+| AC-1.2 | T01 to T06 (existing tests unchanged, except the button names of AC-1.5 in T06) |
 | AC-1.3 | T04, T05 (V1) |
 | AC-1.4 | T03 |
+| AC-1.5 | T06 |
 | AC-2.1 | T01, T02 |
 | AC-2.2 | T02 |
 | AC-2.3 | T02 |

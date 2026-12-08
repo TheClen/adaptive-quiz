@@ -1,6 +1,6 @@
 # Plan 002 — Visual design system
 
-- Status: Approved (2026-12-08), §5 amended and approved (2026-12-08, font subsets), implemented (2026-12-08, checks V1 and V2 in T05), §7 amended and approved (2026-12-08, home without topic cards)
+- Status: Approved (2026-12-08), §5 amended and approved (2026-12-08, font subsets), implemented (2026-12-08, checks V1 and V2 in T05), §7 amended and approved (2026-12-08, home without topic cards), §1, §2, §7, §9, §10, §11.2 and §12 amended and approved (2026-12-08, home topic cards, spec AC-1.5)
 - Date: 2026-12-08
 - Constitution: 1.0.0
 - Spec: [spec.md](spec.md) (Approved 2026-12-08)
@@ -16,7 +16,7 @@ The decisions that belonged to the project owner are recorded in [section 12](#1
 Spec 002 restyles the quiz app (`apps/quiz`) and adds a theme control. Nothing else in the repository changes: `packages/*`, the API and the session logic stay as they are.
 
 - The design system's values become the app's design tokens, for two themes, in `apps/quiz/src/styles/tokens.css` ([section 4](#4-design-tokens)).
-- The existing React components keep their markup, text and behaviour. Their CSS Modules are rewritten to follow the design reference. A few small presentational components are added where the design has an element the app draws inline today ([section 7](#7-components-and-screens)).
+- The existing React components keep their markup, text and behaviour, except the home screen, which gains the topic cards of spec AC-1.5. Their CSS Modules are rewritten to follow the design reference. A few small presentational components are added where the design has an element the app draws inline today ([section 7](#7-components-and-screens)).
 - The theme is an attribute on `<html>`, set before the first paint by a tiny same-origin script, and switched by a toggle button in a banner at the top of every screen ([section 6](#6-theme)).
 - Fonts are served by the app itself ([section 5](#5-fonts)).
 
@@ -26,13 +26,13 @@ No new package and no runtime dependency except the two font packages of decisio
 
 | Principle | How this plan complies |
 | --- | --- |
-| I. Spec before code | Spec 002 approved on 2026-12-08. This plan and the tasks are approved before any code. |
+| I. Spec before code | Spec 002 approved on 2026-12-08, and its AC-1.5 on the same day. This plan and the tasks, and their amendments, are approved before any code. |
 | II. Secrets stay on the server | No server change. The bundle check (`scripts/check-bundle.ts`) still runs on every build. |
 | III. Bounded cost | No change: no AI request is added or removed. |
 | IV. Strict, shared contracts | The theme is a closed union (`"dark" \| "light"`). A stored value is accepted only if it is one of them ([section 6.2](#62-storage)). |
 | V. Stateless, portable backend | No backend change. The theme lives in the browser only. |
 | VI. Tested acceptance criteria | Every criterion maps to a test or a documented manual check ([section 11](#11-test-strategy)). |
-| VII. Small, traceable changes | Five tasks, one pull request each ([section 10](#10-implementation-order)). |
+| VII. Small, traceable changes | Six tasks, one pull request each ([section 10](#10-implementation-order)). |
 | VIII. Accessible and resilient | The axe scans run in both themes; focus, contrast and reduced motion are covered ([section 8](#8-accessibility)). |
 | IX. Simplicity first | No component library, no CSS framework, no theming library. The only additions are two font packages (D1). |
 
@@ -174,8 +174,20 @@ Each app component is restyled after the component of the same role in the desig
 | Concept lists of `Summary` | `ConceptList` | Two cards, mastered and to review, with their existing empty-state sentences. |
 | `LoadingState` | `LoadingState` | Three blinking dots replace the spinner, static under reduced motion. The message stays. |
 | AI notice of `Home`, `ErrorState` | `Notice` | New `Notice` component with the `notice` and `danger` tones. |
-| `Home` | Screen design "Main" | Title in `display`, lead, notice, then the topic buttons in a row, with no card around them (amended 2026-12-08: the project owner removed the cards of the design). The topic buttons keep their names ("JavaScript", "React") and gain their topic colour mark. A decorative segment pattern sits behind the title. |
+| `Home` | Screen design "Main", `TopicBadge` | Decorative segment pattern, eyebrow, title in `display`, lead, notice, then one card per topic, as described in [section 7.1](#71-home-topic-cards) (AC-1.5). |
 | `Question`, `Feedback`, `CodeFeedback`, `Summary`, `ErrorState` | Screen designs of the same name | Layout, spacing and order of the designs, with the app's own text. |
+
+### 7.1 Home topic cards
+
+Amended on 2026-12-08 for spec AC-1.5. An earlier amendment of the same day had removed the cards, because they held only a button; with their content, they come back.
+
+- **Eyebrow.** Above the title, in the `eyebrow` style: "10 questions · levels 1 to 5", built from `SESSION_LENGTH`, `MIN_LEVEL` and `MAX_LEVEL`, so it follows them.
+- **Cards.** Under "Choose a topic to start" (`h2`), a list with one card per topic on `surface`, as in the "Main" design. Each card holds:
+  - an `h3` holding the topic's name in a new `TopicBadge` component, a pill in the topic colour. `SessionHeader` uses the same component, so both badges share one style;
+  - one sentence in `small`, `ink-muted`, for example "Closures, this binding, promises, the event loop and 13 more concepts.";
+  - the primary button "Start JavaScript" or "Start React". Its topic colour dot goes away: the badge now carries the colour.
+- **Sentence.** `apps/quiz/src/app/topics.ts` gains, per topic, four highlighted concepts: each one is a concept id typed against the catalogue of `core` and the words the sentence uses for it, which may differ from the catalogue label ("the event loop" for "Event loop"). The sentence joins the four, then adds "and N more concepts", where N is the number of the topic's concepts in the catalogue minus four. A concept removed from the catalogue fails the type check, and a change in the count updates the sentence.
+- **Names.** The buttons are named "Start JavaScript" and "Start React" (AC-1.5). The unit and end-to-end tests that find them by "JavaScript" or "React" move to the new names; no other assertion changes.
 
 ## 8. Accessibility
 
@@ -197,6 +209,8 @@ Each app component is restyled after the component of the same role in the desig
 | `apps/quiz/src/app/theme.ts`, `src/components/ThemeToggle.tsx` | New |
 | `apps/quiz/src/app/QuizApp.tsx` | Renders the top banner with the toggle |
 | `apps/quiz/src/components/Verdict.tsx`, `Notice.tsx`, `ScoreCard.tsx` | New, each with its CSS Module and test |
+| `apps/quiz/src/components/TopicBadge.tsx` | New, with its CSS Module and test; used by `Home` and `SessionHeader` (section 7.1) |
+| `apps/quiz/src/app/topics.ts` | Highlighted concepts and the sentence of each topic card (section 7.1) |
 | `apps/quiz/src/components/*.module.css`, `src/screens/*.module.css` | Rewritten |
 | `apps/quiz/e2e/` | Axe scans in both themes, theme tests, same-origin check |
 | `apps/quiz/package.json`, `pnpm-lock.yaml` | The two font packages (D1) |
@@ -208,6 +222,7 @@ Each app component is restyled after the component of the same role in the desig
 3. **Shared components.** Button, session header, choices, code snippet and editor, test results, loading state, notice.
 4. **Feedback and summary.** Verdict, level change, answer review, code review panel, score card, level chart, concept lists.
 5. **Home, error and release.** Home and error screens, the manual checks of section 11.3, then status updates in the spec, plan and tasks.
+6. **Home topic cards.** Eyebrow, `TopicBadge`, the topic cards and their sentences, the "Start" buttons, then manual check V1 again on the home screen (section 7.1).
 
 Tasks 3 and 4 both depend on task 2. Task 4 also depends on task 3 for the button styles. Task 1 is the only one that changes `package.json` and the lockfile.
 
@@ -224,9 +239,10 @@ Tasks 3 and 4 both depend on task 2. Task 4 also depends on task 3 for the butto
 | Criterion | Test |
 | --- | --- |
 | AC-1.1 | Manual check V1 |
-| AC-1.2 | The existing unit, component and end-to-end suites pass with their assertions on text, roles and names unchanged |
+| AC-1.2 | The existing unit, component and end-to-end suites pass with their assertions on text, roles and names unchanged, except the topic button names of AC-1.5 |
 | AC-1.3 | Component tests: `Verdict` shows the word and a hidden icon; `ScoreCard` keeps the sentence as the `h1` and hides the numeral. Manual check V1 |
 | AC-1.4 | End to end: no `kbd` element on any screen |
+| AC-1.5 | Unit test of `topics.ts`: four distinct highlighted concepts per topic, and the count in the sentence equals the topic's concepts minus four. Component test of `Home`: the eyebrow, one card per topic with its `h3` and sentence, and the buttons "Start JavaScript" and "Start React" that start a session. Manual check V1 on the home screen |
 | AC-2.1 | End to end: a fresh browser context opens in the dark theme |
 | AC-2.2 | End to end: the toggle is present on the home, question, feedback, loading, error and summary screens |
 | AC-2.3 | End to end: with an answer selected, and with code typed in the editor, switching theme keeps both |
@@ -265,6 +281,13 @@ Decided by the project owner on 2026-12-08, when approving this plan:
 | Id | Question | Chosen | Rejected alternative |
 | --- | --- | --- | --- |
 | D1 | Fonts | Geist and JetBrains Mono, self-hosted through the two `@fontsource-variable` packages (section 5) | System fonts only: no dependency, but the look moves away from the design |
+
+Decided by the project owner on 2026-12-08, when amending spec 002 (AC-1.5):
+
+| Question | Chosen | Rejected alternative |
+| --- | --- | --- |
+| Topic buttons of the home screen | "Start JavaScript" and "Start React", as in the design | Keep "JavaScript" and "React": no test changes, but each card shows the topic's name twice |
+| Topic cards of the home screen | Kept, with the badge, the sentence and the button of the design | No cards, as amended earlier the same day |
 
 Choices made in this plan without a dedicated question, open to challenge during review: the design system's token names replace the current ones, type and spacing in `rem`, a first-paint script in `public/`, the toggle labelled "Light theme" with `aria-pressed`, and the toggle placed first in the tab order.
 
