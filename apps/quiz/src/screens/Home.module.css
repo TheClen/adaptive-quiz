@@ -17,6 +17,14 @@
   border-color: var(--accent);
 }
 
+.eyebrow {
+  margin: 0 0 var(--space-4);
+  color: var(--ink-muted);
+  font: var(--type-eyebrow);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
 .title {
   margin: 0 0 var(--space-4);
   font: var(--type-display);
@@ -39,28 +47,38 @@
 }
 
 .topics {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
   gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* The topic's colour mark: a dot, ringed so that it stands out on the accent fill. */
-.topicButton::before {
-  content: "";
-  flex: none;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: var(--radius-pill);
-  box-shadow: 0 0 0 2px var(--on-accent);
+/* One card per topic, as in the "Main" screen design (plan 002 §7.1). */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-md);
 }
 
-.topicButton[data-topic="javascript"]::before {
-  background: var(--topic-js);
+.cardTitle {
+  margin: 0;
+  font: inherit;
 }
 
-.topicButton[data-topic="react"]::before {
-  background: var(--topic-react);
+.summary {
+  margin: 0;
+  color: var(--ink-muted);
+  font: var(--type-small);
+}
+
+/* Keeps the buttons aligned when one sentence wraps over more lines. */
+.start {
+  margin-top: auto;
 }

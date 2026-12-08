@@ -106,7 +106,7 @@ for (const fixture of [javascript, react] satisfies QuizFixture[]) {
     await expect(screenHeading(page, "Adaptive Quiz")).toBeVisible();
     await expectThemeControlAndNoKeyHints(page);
     await expectNoAxeViolations(page, "home");
-    await pressButton(page, topic);
+    await pressButton(page, `Start ${topic}`);
 
     for (const [index, entry] of fixture.questions.entries()) {
       const position = index + 1;

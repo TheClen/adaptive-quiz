@@ -27,7 +27,7 @@ test("the loading screen has no axe violations", async ({ page }) => {
   );
 
   await page.goto("/");
-  await page.getByRole("button", { name: "JavaScript" }).click();
+  await page.getByRole("button", { name: "Start JavaScript" }).click();
   await expect(page.getByRole("status")).toHaveText("Preparing your question…");
   await expectThemeControlAndNoKeyHints(page);
   await expectNoAxeViolations(page, "loading");
@@ -45,7 +45,7 @@ test("the error screen has no axe violations, and Retry recovers", async ({ page
   );
 
   await page.goto("/");
-  await page.getByRole("button", { name: "JavaScript" }).click();
+  await page.getByRole("button", { name: "Start JavaScript" }).click();
   await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
   await expectThemeControlAndNoKeyHints(page);
   await expectNoAxeViolations(page, "error");

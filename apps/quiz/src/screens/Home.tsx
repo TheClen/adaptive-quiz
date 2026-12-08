@@ -1,20 +1,22 @@
-import type { TopicId } from "@ai-in-learning/shared-types";
+import { MAX_LEVEL, MIN_LEVEL } from "@ai-in-learning/core";
+import { SESSION_LENGTH, type TopicId } from "@ai-in-learning/shared-types";
 
 import { APP_NAME } from "../app/appName.js";
-import { TOPIC_LABELS, TOPICS } from "../app/topics.js";
+import { TOPIC_LABELS, TOPICS, topicSummary } from "../app/topics.js";
 import { Notice } from "../components/Notice.js";
+import { TopicBadge } from "../components/TopicBadge.js";
 import buttons from "../styles/button.module.css";
 import styles from "./Home.module.css";
 import screen from "./Screen.module.css";
 
-/** The decorative progress segments behind the title: the first one lit (plan 002 §7). */
-const SEGMENTS = Array.from({ length: 10 }, (_, index) => index);
+/** The decorative progress segments above the title: the first one lit (plan 002 §7). */
+const SEGMENTS = Array.from({ length: SESSION_LENGTH }, (_, index) => index);
 
 /**
- * The home screen: what the app is, the AI notice, and one button per topic that
- * starts a session (AC-1.1, AC-1.2). Laid out after the "Main" screen design,
- * without its topic cards (plan 002 §7): each topic button gets a dot in the
- * topic's colour.
+ * The home screen: what the app is, the AI notice, and one card per topic with
+ * its badge, the concepts it covers and a button that starts a session (AC-1.1,
+ * AC-1.2 of spec 001; AC-1.5 of spec 002). Laid out after the "Main" screen
+ * design (plan 002 §7.1).
  */
 export function Home({ onStart }: { readonly onStart: (topic: TopicId) => void }) {
   return (
@@ -24,6 +26,9 @@ export function Home({ onStart }: { readonly onStart: (topic: TopicId) => void }
           <span key={index} className={styles.segment} data-lit={index === 0} />
         ))}
       </div>
+      <p className={styles.eyebrow}>
+        {SESSION_LENGTH} questions · levels {MIN_LEVEL} to {MAX_LEVEL}
+      </p>
       <h1 id="home-title" className={styles.title} tabIndex={-1}>
         {APP_NAME}
       </h1>
@@ -39,16 +44,19 @@ export function Home({ onStart }: { readonly onStart: (topic: TopicId) => void }
       </h2>
       <ul className={styles.topics} aria-labelledby="topics-title">
         {TOPICS.map((topic) => (
-          <li key={topic}>
+          <li key={topic} className={styles.card}>
+            <h3 className={styles.cardTitle}>
+              <TopicBadge topic={topic} />
+            </h3>
+            <p className={styles.summary}>{topicSummary(topic)}</p>
             <button
               type="button"
-              className={[buttons.primary, styles.topicButton].join(" ")}
-              data-topic={topic}
+              className={[buttons.primary, styles.start].join(" ")}
               onClick={() => {
                 onStart(topic);
               }}
             >
-              {TOPIC_LABELS[topic]}
+              Start {TOPIC_LABELS[topic]}
             </button>
           </li>
         ))}
