@@ -12,8 +12,9 @@ const SEGMENTS = Array.from({ length: 10 }, (_, index) => index);
 
 /**
  * The home screen: what the app is, the AI notice, and one button per topic that
- * starts a session (AC-1.1, AC-1.2). Laid out after the "Main" screen design:
- * each topic gets a card, and its button a dot in the topic's colour.
+ * starts a session (AC-1.1, AC-1.2). Laid out after the "Main" screen design,
+ * without its topic cards (plan 002 §7): each topic button gets a dot in the
+ * topic's colour.
  */
 export function Home({ onStart }: { readonly onStart: (topic: TopicId) => void }) {
   return (
@@ -38,7 +39,7 @@ export function Home({ onStart }: { readonly onStart: (topic: TopicId) => void }
       </h2>
       <ul className={styles.topics} aria-labelledby="topics-title">
         {TOPICS.map((topic) => (
-          <li key={topic} className={styles.topic}>
+          <li key={topic}>
             <button
               type="button"
               className={[buttons.primary, styles.topicButton].join(" ")}
