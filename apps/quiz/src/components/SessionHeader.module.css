@@ -3,10 +3,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  flex: 1;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-5);
-  background: var(--surface);
-  border-bottom: var(--border-width) solid var(--line);
 }
 
 .appName {

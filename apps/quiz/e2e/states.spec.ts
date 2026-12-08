@@ -3,10 +3,11 @@ import { expect, test } from "@playwright/test";
 import { javascript } from "./fixtures/javascript.js";
 import { expectNoAxeViolations } from "./support/axe.js";
 import { errorResponse, mockQuizApi } from "./support/mockApi.js";
+import { themeToggle } from "./support/theme.js";
 
 /**
  * The screens a session only shows when the API is slow or fails. The session
- * tests scan every other screen.
+ * tests scan every other screen. Both have the theme control (AC-2.2).
  */
 
 test("the loading screen has no axe violations", async ({ page }) => {
@@ -28,6 +29,7 @@ test("the loading screen has no axe violations", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "JavaScript" }).click();
   await expect(page.getByRole("status")).toHaveText("Preparing your question…");
+  await expect(themeToggle(page)).toBeVisible();
   await expectNoAxeViolations(page, "loading");
 
   release();
@@ -45,6 +47,7 @@ test("the error screen has no axe violations, and Retry recovers", async ({ page
   await page.goto("/");
   await page.getByRole("button", { name: "JavaScript" }).click();
   await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
+  await expect(themeToggle(page)).toBeVisible();
   await expectNoAxeViolations(page, "error");
 
   await page.getByRole("button", { name: "Retry" }).click();

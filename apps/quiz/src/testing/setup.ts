@@ -18,4 +18,7 @@ if (typeof Range.prototype.getBoundingClientRect !== "function") {
 
 afterEach(() => {
   cleanup();
+  // The theme lives on <html> and in storage, outside what cleanup() removes.
+  delete document.documentElement.dataset.theme;
+  localStorage.clear();
 });

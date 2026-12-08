@@ -1,0 +1,33 @@
+/* The secondary button style, at the small type size (plan 002 §6.4). */
+.toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  background: var(--surface);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font: var(--type-small);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+}
+
+.toggle:hover {
+  background: var(--surface-raised);
+}
+
+/* `aria-pressed` carries the state; the accent edge only reinforces it. */
+.toggle[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.icon {
+  flex: none;
+}
