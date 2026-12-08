@@ -1,6 +1,6 @@
 # Plan 002 — Visual design system
 
-- Status: Approved (2026-12-08)
+- Status: Approved (2026-12-08), §5 amended and approved (2026-12-08, font subsets)
 - Date: 2026-12-08
 - Constitution: 1.0.0
 - Spec: [spec.md](spec.md) (Approved 2026-12-08)
@@ -113,10 +113,11 @@ The design system sets `sans` in Geist and `mono` in JetBrains Mono, with system
 
 Decision D1 chose the variable font packages `@fontsource-variable/geist` and `@fontsource-variable/jetbrains-mono`, pinned to exact versions (5.3.1 on 2026-12-08). Both fonts are under the SIL Open Font License 1.1.
 
-- `main.tsx` imports the Latin subset of each font. Vite bundles the `woff2` files into `dist/assets`, so they are served from the quiz's own origin.
+- `main.tsx` imports each package's `index.css`. The packages have no Latin-only entry point: `index.css` declares one `@font-face` per subset, each with its `unicode-range`. Vite bundles every subset's `woff2` file into `dist/assets`, so they are served from the quiz's own origin, and the browser downloads only the subsets the page's text needs: the Latin files, for this English interface.
 - The CSP needs no change: `default-src 'self'` covers fonts.
 - `font-display: swap` (the packages' default) shows the fallback font while the files load. The fallback stacks of `tokens.json` stay in `--font-sans` and `--font-mono`.
-- The cost is one `woff2` file per font on the first visit, cached afterwards. The task records their size in its pull request.
+- The cost is one Latin `woff2` file per font on the first visit, cached afterwards: 29.4 KB for Geist and 40.4 KB for JetBrains Mono at 5.3.1. The build holds every subset, 160 KB in all, but the other files are never downloaded.
+- Only the normal style is imported. Italic code comments use the browser's synthetic oblique.
 
 ## 6. Theme
 
