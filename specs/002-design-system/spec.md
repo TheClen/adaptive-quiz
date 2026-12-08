@@ -1,6 +1,6 @@
 # Spec 002 — Visual design system
 
-- Status: Approved (2026-12-08), implemented (2026-12-08, checks V1 and V2 in T05)
+- Status: Approved (2026-12-08), implemented (2026-12-08, checks V1 and V2 in T05), AC-1.2 amended and AC-1.5 added, approved (2026-12-08, home topic cards)
 - Date: 2026-12-08
 - Constitution: 1.0.0
 - Builds on: [spec 001](../001-adaptive-quiz-mvp/spec.md) (implemented 2026-12-01)
@@ -11,7 +11,7 @@ This document describes **what** changes in the quiz's appearance and **why**. I
 
 The quiz built in spec 001 works, but its look is plain and generic. The project owner approved a design system on 2026-12-08, named "Adaptive Quiz", along with screen designs for every screen of the quiz. This spec applies that design to the quiz. The quiz becomes dark by default: quiet surfaces, one accent colour for what moves the quiz forward, monospaced type for code and counters, and a few visible moments when the quiz reacts to an answer. A visitor who prefers a light page can switch to a light theme, and the quiz remembers that choice.
 
-The quiz behaves as before. Only its appearance changes, plus the theme switch.
+The quiz behaves as before. Only its appearance changes, plus the theme switch and a richer home screen: each topic gets a card that says what it covers.
 
 ## 2. Goals
 
@@ -37,9 +37,15 @@ Acceptance criteria are numbered so that each one can be linked to a test (const
 *As a visitor, I want a clear and attractive interface, so that the quiz is pleasant to use and easy to read.*
 
 - **AC-1.1** Given any screen of the quiz, then its colours, type, spacing, shapes and components follow the design reference (section 3), in the theme in use.
-- **AC-1.2** Given any screen of the quiz, then its behaviour, its text and the names that assistive technologies read are the same as in spec 001. The only additions are the ones this spec describes.
+- **AC-1.2** Given any screen of the quiz, then its behaviour, its text and the names that assistive technologies read are the same as in spec 001. The only additions and changes are the ones this spec describes.
 - **AC-1.3** Given a feedback screen, then the verdict and the level change are shown in their highlighted form from the design reference. Given the summary, then the score is shown on the highlighted score card. Words and icons still carry the meaning, never colour alone.
 - **AC-1.4** Given the interface, then it shows no keyboard shortcut hints. The quiz has no shortcuts beyond standard keyboard navigation.
+- **AC-1.5** Given the home screen, then, as in the screen design, it shows in addition to the content of spec 001:
+  - a line above the title: "10 questions · levels 1 to 5";
+  - one card per topic, titled with the topic's name in its badge, with one sentence that names four concepts of the topic and how many more it covers, for example "Closures, this binding, promises, the event loop and 13 more concepts.";
+  - in each card, a button named "Start JavaScript" or "Start React". It replaces the button named "JavaScript" or "React" of spec 001, and starts a session on that topic as before.
+
+  The numbers in the line, and the concepts and the count in each sentence, match what the quiz actually covers.
 
 ### US-2 — Choose a light or dark theme (P1)
 
@@ -71,7 +77,7 @@ Acceptance criteria are numbered so that each one can be linked to a test (const
 
 - Keyboard shortcuts (choosing a topic with 1 or 2, submitting with Enter or Cmd+Enter) and the key hints the design system offers for them. They may come in a later spec.
 - Following the operating system's colour preference.
-- New screens, new content, or changes to the text of the quiz beyond the theme control.
+- New screens, new content, or changes to the text of the quiz beyond the theme control and the home screen additions of AC-1.5.
 - Phone layouts.
 - Publishing the design system as a package that other apps can use.
 
