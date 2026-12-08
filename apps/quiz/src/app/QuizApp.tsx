@@ -3,6 +3,7 @@ import { type RefObject, useEffect, useRef } from "react";
 
 import { LoadingState } from "../components/LoadingState.js";
 import { SessionHeader } from "../components/SessionHeader.js";
+import { ThemeToggle } from "../components/ThemeToggle.js";
 import { CodeFeedback } from "../screens/CodeFeedback.js";
 import { ErrorState } from "../screens/ErrorState.js";
 import { Feedback } from "../screens/Feedback.js";
@@ -17,6 +18,7 @@ import {
   type ReviewStatus,
   sessionProgress,
 } from "./sessionReducer.js";
+import styles from "./QuizApp.module.css";
 import { useQuizSession } from "./useQuizSession.js";
 
 /**
@@ -51,7 +53,10 @@ export function QuizApp({
 
   return (
     <>
-      {progress === null ? null : <SessionHeader progress={progress} />}
+      <header className={styles.banner} data-session={progress !== null}>
+        {progress === null ? null : <SessionHeader progress={progress} />}
+        <ThemeToggle />
+      </header>
       <main ref={main}>{renderScreen()}</main>
     </>
   );

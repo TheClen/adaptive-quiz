@@ -28,6 +28,11 @@ export default defineConfig({
     // Same origin as in production, where Vercel rewrites `/api/*` (plan §14).
     proxy: { "/api": `http://localhost:${String(API_DEV_PORT)}` },
   },
+  build: {
+    // Small files are inlined as `data:` URLs, which the CSP's `default-src 'self'`
+    // blocks for fonts. Fonts always stay separate files (plan 002 §5).
+    assetsInlineLimit: (filePath) => (filePath.endsWith(".woff2") ? false : undefined),
+  },
   // The preview server also reuses the proxy above (`preview.proxy` defaults to it).
   preview: { headers: productionHeaders },
 });

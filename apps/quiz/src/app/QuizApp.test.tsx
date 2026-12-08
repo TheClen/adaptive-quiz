@@ -71,7 +71,7 @@ describe("QuizApp home screen", () => {
     );
     expect(screen.getByRole("button", { name: "JavaScript" })).toBeDefined();
     expect(screen.getByRole("button", { name: "React" })).toBeDefined();
-    expect(screen.queryByRole("banner")).toBeNull();
+    expect(screen.queryByRole("list", { name: "Session progress" })).toBeNull();
     await expectNoAxeViolations(container);
   });
 });
@@ -123,6 +123,41 @@ describe("QuizApp session start", () => {
     expectProgress("JavaScript", 1, 3);
     expect(document.activeElement).toBe(heading);
     await expectNoAxeViolations(container);
+  });
+});
+
+describe("QuizApp theme control", () => {
+  it("is in the banner on the home screen and during a session (AC-2.2)", async () => {
+    const { fake, user } = renderQuiz();
+    expect(
+      within(screen.getByRole("banner")).getByRole("button", { name: "Light theme" }),
+    ).toBeDefined();
+
+    await user.click(screen.getByRole("button", { name: "JavaScript" }));
+    await act(async () => {
+      fake.nextQuestionCalls[0]?.resolve(firstQuestion);
+      await Promise.resolve();
+    });
+    expect(sessionHeader().getByRole("button", { name: "Light theme" })).toBeDefined();
+    expectProgress("JavaScript", 1, 3);
+  });
+
+  it("keeps the session and the selected answer when the theme switches (AC-2.3)", async () => {
+    const { fake, user } = renderQuiz();
+    await user.click(screen.getByRole("button", { name: "JavaScript" }));
+    await act(async () => {
+      fake.nextQuestionCalls[0]?.resolve(firstQuestion);
+      await Promise.resolve();
+    });
+    await user.click(screen.getByRole("radio", { name: "2" }));
+
+    await user.click(screen.getByRole("button", { name: "Light theme" }));
+
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(screen.getByRole("heading", { level: 1, name: "Question 1" })).toBeDefined();
+    expect(screen.getByRole<HTMLInputElement>("radio", { name: "2" }).checked).toBe(true);
+    expectProgress("JavaScript", 1, 3);
+    expect(fake.nextQuestionCalls).toHaveLength(1);
   });
 });
 
@@ -414,8 +449,8 @@ describe("QuizApp summary", () => {
     expect(screen.getByRole("img", { name: /^Level: 3, 4, 3/ })).toBeDefined();
     expect(screen.getByRole("region", { name: "Concepts mastered" })).toBeDefined();
     expect(screen.getByRole("region", { name: "Concepts to review" })).toBeDefined();
-    // The summary is outside the questions: no progress header.
-    expect(screen.queryByRole("banner")).toBeNull();
+    // The summary is outside the questions: no session progress in the banner.
+    expect(screen.queryByRole("list", { name: "Session progress" })).toBeNull();
     expect(fake.nextQuestionCalls).toHaveLength(0);
     expect(fake.codeReviewCalls).toHaveLength(0);
     await expectNoAxeViolations(container);
@@ -547,7 +582,7 @@ describe("QuizApp errors", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Adaptive Quiz" })).toBeDefined();
     expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
-    expect(screen.queryByRole("banner")).toBeNull();
+    expect(screen.queryByRole("list", { name: "Session progress" })).toBeNull();
     expect(fake.nextQuestionCalls).toHaveLength(0);
   });
 

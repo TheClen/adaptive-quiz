@@ -14,6 +14,7 @@ import {
   tabTo,
 } from "./support/keyboard.js";
 import { mockQuizApi } from "./support/mockApi.js";
+import { themeToggle } from "./support/theme.js";
 
 const TOPIC_LABELS = { javascript: "JavaScript", react: "React" } as const;
 
@@ -90,9 +91,20 @@ for (const fixture of [javascript, react] satisfies QuizFixture[]) {
   test(`a ${topic} session from home to summary, keyboard only`, async ({ page }) => {
     test.slow();
     const api = await mockQuizApi(page, fixture);
+    // NFR-1 (spec 002): every request goes to the quiz's own origin, fonts included.
+    const origins = new Set<string>();
+    page.on("request", (request) => origins.add(new URL(request.url()).origin));
+    // The preview server sends the production CSP: nothing the app loads may break it.
+    const cspViolations: string[] = [];
+    page.on("console", (message) => {
+      if (message.text().includes("Content Security Policy")) {
+        cspViolations.push(message.text().slice(0, 200));
+      }
+    });
 
     await page.goto("/");
     await expect(screenHeading(page, "Adaptive Quiz")).toBeVisible();
+    await expect(themeToggle(page)).toBeVisible();
     await expectNoAxeViolations(page, "home");
     await pressButton(page, topic);
 
@@ -108,6 +120,7 @@ for (const fixture of [javascript, react] satisfies QuizFixture[]) {
       );
       if (position <= 4) {
         // One scan per question kind: single, multiple, then code.
+        await expect(themeToggle(page)).toBeVisible();
         await expectNoAxeViolations(page, `question ${String(position)}`);
       }
 
@@ -124,6 +137,7 @@ for (const fixture of [javascript, react] satisfies QuizFixture[]) {
         await expect(page.getByText(review?.summary ?? "")).toBeVisible();
       }
       if (position <= 4) {
+        await expect(themeToggle(page)).toBeVisible();
         await expectNoAxeViolations(page, `feedback ${String(position)}`);
       }
       await pressButton(page, position === 10 ? "See your results" : "Next question");
@@ -135,7 +149,10 @@ for (const fixture of [javascript, react] satisfies QuizFixture[]) {
     for (const position of WRONG_POSITIONS) {
       await expect(toReview).toContainText(fixture.questions[position - 1]?.conceptLabel ?? "");
     }
+    await expect(themeToggle(page)).toBeVisible();
     await expectNoAxeViolations(page, "summary");
+    expect([...origins]).toEqual([new URL(page.url()).origin]);
+    expect(cspViolations).toEqual([]);
 
     // NFR-3: one request per question, one review per exercise, none for the summary.
     expect(api.problems).toEqual([]);

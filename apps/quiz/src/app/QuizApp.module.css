@@ -1,0 +1,16 @@
+/*
+ * The banner at the top of every screen (plan 002 §6.4): the session progress when
+ * a session is running, and the theme control at its right end in every case.
+ */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+}
+
+.banner[data-session="true"] {
+  background: var(--surface);
+  border-bottom: var(--border-width) solid var(--line);
+}
