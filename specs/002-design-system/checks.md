@@ -10,8 +10,8 @@ This document records the manual checks of plan §11.3. The project owner runs t
 
 | Id | Check | Task | Status |
 | --- | --- | --- | --- |
-| V1 | Visual review against the screen designs | T05 | Not run |
-| V2 | Keyboard pass with a visible focus indicator | T05 | Not run |
+| V1 | Visual review against the screen designs | T05 | Passed (2026-12-08) |
+| V2 | Keyboard pass with a visible focus indicator | T05 | Passed (2026-12-08) |
 
 ## V1 — Visual review against the screen designs
 
@@ -42,7 +42,7 @@ Every screen passes every point of the checklist in both themes and at both widt
 
 | Date | Run by | Deployment | Themes | Widths | Result |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| 2026-12-08 | Project owner | Preview of pull request #44, commit a4c1973 | Dark and light | 1440 px and 1024 px | Passed |
 
 ## V2 — Keyboard pass with a visible focus indicator
 
@@ -62,4 +62,4 @@ The focus indicator is visible on every element that receives focus, in both the
 
 | Date | Run by | Deployment | Theme | Result |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| 2026-12-08 | Project owner | Preview of pull request #44, commit a4c1973 | Dark and light | Passed |
