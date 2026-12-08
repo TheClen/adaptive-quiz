@@ -1,9 +1,5 @@
 .notice {
   margin: 0 0 var(--space-6);
-  padding: var(--space-3) var(--space-4);
-  background: var(--notice-soft);
-  border-left: 4px solid var(--notice);
-  border-radius: var(--radius-sm);
 }
 
 .topicsTitle {

@@ -4,6 +4,7 @@ import { useId } from "react";
 import type { ReviewStatus } from "../app/sessionReducer.js";
 import buttons from "../styles/button.module.css";
 import styles from "./CodeReviewPanel.module.css";
+import { LoadingDots } from "./LoadingState.js";
 
 export const REVIEW_LOADING = "Reviewing your code…";
 export const REVIEW_UNAVAILABLE = "The AI review is unavailable.";
@@ -40,7 +41,7 @@ export function CodeReviewPanel({
       <div aria-live="polite">
         {review.status === "pending" ? (
           <p className={styles.loading}>
-            <span className={styles.spinner} aria-hidden="true" />
+            <LoadingDots />
             {REVIEW_LOADING}
           </p>
         ) : null}

@@ -7,13 +7,5 @@
 .hint {
   margin: 0;
   color: var(--ink-muted);
-}
-
-/* Inert but still visible and focusable: the hint says what is missing. */
-.submit [aria-disabled="true"],
-.submit [aria-disabled="true"]:hover {
-  background: var(--surface);
-  border-color: var(--line-strong);
-  color: var(--ink-muted);
-  cursor: not-allowed;
+  font: var(--type-small);
 }

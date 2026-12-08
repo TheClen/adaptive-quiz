@@ -18,10 +18,6 @@
   margin: 0;
 }
 
-.spinner {
-  composes: spinner from "./LoadingState.module.css";
-}
-
 .message {
   margin: 0 0 var(--space-3);
 }
