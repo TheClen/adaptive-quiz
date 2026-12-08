@@ -1,3 +1,7 @@
+// Self-hosted fonts (plan 002 §5): each subset has its own unicode-range, so the
+// browser downloads only the Latin files for this English interface.
+import "@fontsource-variable/geist";
+import "@fontsource-variable/jetbrains-mono";
 import "./styles/tokens.css";
 import "./styles/global.css";
 

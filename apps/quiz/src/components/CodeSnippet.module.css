@@ -5,12 +5,10 @@
   margin: 0 0 var(--space-5);
   padding: var(--space-4);
   overflow-x: auto;
-  background: var(--color-code-background);
-  border: var(--border-width) solid var(--color-code-border);
-  border-radius: var(--radius);
-  color: var(--color-text);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-code);
-  line-height: var(--line-height-code);
+  background: var(--code-bg);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-md);
+  color: var(--code-ink);
+  font: var(--type-code);
   tab-size: 2;
 }

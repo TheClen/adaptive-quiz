@@ -1,6 +1,6 @@
 .heading {
   margin: var(--space-6) 0 var(--space-3);
-  font-size: var(--font-size-large);
+  font: var(--type-heading);
 }
 
 .actions {
@@ -13,7 +13,7 @@
 /* Inert while tests run, but still visible and focusable. */
 .actions > [aria-disabled="true"],
 .actions > [aria-disabled="true"]:hover {
-  border-color: var(--color-border);
-  color: var(--color-text-muted);
+  border-color: var(--line-strong);
+  color: var(--ink-muted);
   cursor: progress;
 }

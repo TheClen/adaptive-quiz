@@ -6,14 +6,14 @@
 
 .hint {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
 }
 
 /* Inert but still visible and focusable: the hint says what is missing. */
 .submit [aria-disabled="true"],
 .submit [aria-disabled="true"]:hover {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-  color: var(--color-text-muted);
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink-muted);
   cursor: not-allowed;
 }

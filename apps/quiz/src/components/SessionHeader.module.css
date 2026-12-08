@@ -5,8 +5,8 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-5);
-  background: var(--color-surface);
-  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--surface);
+  border-bottom: var(--border-width) solid var(--line);
 }
 
 .appName {
@@ -20,10 +20,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
 }
 
 .topic {
-  color: var(--color-text);
+  color: var(--ink);
   font-weight: 600;
 }

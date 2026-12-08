@@ -6,14 +6,15 @@
 
 .title {
   margin: 0 0 var(--space-4);
-  font-size: var(--font-size-title);
+  font: var(--type-title);
+  letter-spacing: var(--type-title-tracking);
 }
 
 .lead {
   margin: 0 0 var(--space-5);
-  font-size: var(--font-size-large);
+  font: var(--type-lead);
 }
 
 .muted {
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
 }

@@ -7,19 +7,19 @@
 
 .list {
   padding: var(--space-4);
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
+  background: var(--surface);
+  border: var(--border-width) solid var(--line);
   border-top-width: 4px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
 }
 
 /* The heading and its icon carry the meaning; the top border only reinforces it. */
 .list[data-correct="true"] {
-  border-top-color: var(--color-success);
+  border-top-color: var(--success);
 }
 
 .list[data-correct="false"] {
-  border-top-color: var(--color-error-border);
+  border-top-color: var(--danger);
 }
 
 .listTitle {
@@ -27,7 +27,7 @@
   align-items: center;
   gap: var(--space-2);
   margin: 0 0 var(--space-3);
-  font-size: var(--font-size-large);
+  font: var(--type-heading);
 }
 
 .listIcon {
@@ -36,11 +36,11 @@
 }
 
 .list[data-correct="true"] .listIcon {
-  color: var(--color-success);
+  color: var(--success);
 }
 
 .list[data-correct="false"] .listIcon {
-  color: var(--color-error-border);
+  color: var(--danger);
 }
 
 .items {
@@ -54,12 +54,12 @@
 
 .empty {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
 }
 
 .heading {
   margin: 0 0 var(--space-3);
-  font-size: var(--font-size-large);
+  font: var(--type-heading);
 }
 
 .actions {
