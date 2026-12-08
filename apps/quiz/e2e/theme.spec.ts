@@ -23,7 +23,7 @@ async function expectTheme(page: Page, theme: keyof typeof BACKGROUND): Promise<
 async function startSession(page: Page, questions = javascript.questions): Promise<void> {
   const api = await mockQuizApi(page, { ...javascript, questions });
   await page.goto("/");
-  await page.getByRole("button", { name: "JavaScript" }).click();
+  await page.getByRole("button", { name: "Start JavaScript" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Question 1" })).toBeVisible();
   expect(api.problems).toEqual([]);
 }
@@ -105,7 +105,7 @@ test.describe("with reduced motion", () => {
     await page.route("**/api/quiz/next-question", () => undefined, { times: 1 });
 
     await page.goto("/");
-    await page.getByRole("button", { name: "JavaScript" }).click();
+    await page.getByRole("button", { name: "Start JavaScript" }).click();
     await expect(page.getByRole("status")).toHaveText("Preparing your question…");
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   });

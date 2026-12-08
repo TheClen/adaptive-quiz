@@ -2,7 +2,7 @@
 
 - Date: 2026-12-08
 - Plan: [plan.md](plan.md), [section 11.3](plan.md#113-documented-manual-checks)
-- Tasks: [tasks.md](tasks.md) (V1 and V2 in T05)
+- Tasks: [tasks.md](tasks.md) (V1 and V2 in T05, V1 on the home screen again in T06)
 
 This document records the manual checks of plan §11.3. The project owner runs them on the preview deployment of T05, before the spec is marked implemented. Each check gets its date, who ran it, and its result. A check that fails is fixed and run again; both runs stay in the record.
 
@@ -12,10 +12,11 @@ This document records the manual checks of plan §11.3. The project owner runs t
 | --- | --- | --- | --- |
 | V1 | Visual review against the screen designs | T05 | Passed (2026-12-08) |
 | V2 | Keyboard pass with a visible focus indicator | T05 | Passed (2026-12-08) |
+| V1 | Visual review of the home screen with its topic cards (AC-1.5) | T06 | Passed (2026-12-08) |
 
 ## V1 — Visual review against the screen designs
 
-Covers AC-1.1, AC-1.3 and NFR-3.
+Covers AC-1.1, AC-1.3 and NFR-3, and AC-1.5 for the home screen in T06.
 
 ### How to run
 
@@ -23,7 +24,9 @@ Covers AC-1.1, AC-1.3 and NFR-3.
 2. Set the browser window to 1440 px wide, then to 1024 px wide. In each width, go through a session in the dark theme, then switch to the light theme with the "Light theme" button and go through a second session.
 3. On each screen, compare the app with its artboard in the same theme. The error screen appears when the API fails, for example with the network turned off in the browser's developer tools before choosing a topic.
 
-The app keeps its own text where an artboard shows text it does not have, such as "Start JavaScript", the topic descriptions on the home screen or key hints (plan §3, AC-1.2, AC-1.4). Those differences are not failures.
+The app keeps its own text where an artboard shows text it does not have, such as key hints (plan §3, AC-1.2, AC-1.4). Those differences are not failures. Since T06, the home screen shows the eyebrow, the topic cards and the "Start" buttons of the "Main" artboard (AC-1.5); only its keyboard hint line stays out.
+
+In T06, V1 runs again on the home screen only, in both themes and at both widths. It also checks that each card's sentence names four concepts of its topic and the right count of the others.
 
 ### Checklist for each screen
 
@@ -43,6 +46,7 @@ Every screen passes every point of the checklist in both themes and at both widt
 | Date | Run by | Deployment | Themes | Widths | Result |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-08 | Project owner | Preview of pull request #44, commit a4c1973 | Dark and light | 1440 px and 1024 px | Passed |
+| 2026-12-08 | Project owner | Preview of pull request #47, commit 97a8130, home screen only (T06) | Dark and light | 1440 px and 1024 px | Passed |
 
 ## V2 — Keyboard pass with a visible focus indicator
 

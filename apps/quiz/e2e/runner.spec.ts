@@ -12,7 +12,7 @@ import { mockQuizApi } from "./support/mockApi.js";
 async function openExercise(page: Page): Promise<void> {
   const api = await mockQuizApi(page, { ...javascript, questions: [countVowelsExercise] });
   await page.goto("/");
-  await page.getByRole("button", { name: "JavaScript" }).click();
+  await page.getByRole("button", { name: "Start JavaScript" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Question 1" })).toBeVisible();
   await codeEditor(page).click();
   expect(api.problems).toEqual([]);

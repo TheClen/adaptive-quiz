@@ -3,8 +3,8 @@ import { SESSION_LENGTH } from "@ai-in-learning/shared-types";
 
 import { APP_NAME } from "../app/appName.js";
 import type { SessionProgress } from "../app/sessionReducer.js";
-import { TOPIC_LABELS } from "../app/topics.js";
 import styles from "./SessionHeader.module.css";
+import { TopicBadge } from "./TopicBadge.js";
 
 const POSITIONS = Array.from({ length: SESSION_LENGTH }, (_, index) => index + 1);
 const LEVELS = Array.from({ length: MAX_LEVEL }, (_, index) => index + 1);
@@ -21,8 +21,8 @@ export function SessionHeader({ progress }: { readonly progress: SessionProgress
     <div className={styles.header}>
       <p className={styles.appName}>{APP_NAME}</p>
       <ul className={styles.progress} aria-label="Session progress">
-        <li className={styles.topic} data-topic={progress.topic}>
-          {TOPIC_LABELS[progress.topic]}
+        <li className={styles.topic}>
+          <TopicBadge topic={progress.topic} />
         </li>
         <li className={styles.item}>
           <span className={styles.segments} aria-hidden="true">

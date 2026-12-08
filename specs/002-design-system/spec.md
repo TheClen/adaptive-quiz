@@ -1,6 +1,6 @@
 # Spec 002 — Visual design system
 
-- Status: Approved (2026-12-08), implemented (2026-12-08, checks V1 and V2 in T05), AC-1.2 amended and AC-1.5 added, approved (2026-12-08, home topic cards)
+- Status: Approved (2026-12-08), implemented (2026-12-08, checks V1 and V2 in T05), AC-1.2 amended and AC-1.5 added, approved (2026-12-08, home topic cards), AC-1.5 implemented (2026-12-08, check V1 in T06)
 - Date: 2026-12-08
 - Constitution: 1.0.0
 - Builds on: [spec 001](../001-adaptive-quiz-mvp/spec.md) (implemented 2026-12-01)
