@@ -1,6 +1,6 @@
 # Plan 002 — Visual design system
 
-- Status: Approved (2026-12-08), §5 amended and approved (2026-12-08, font subsets)
+- Status: Approved (2026-12-08), §5 amended and approved (2026-12-08, font subsets), implemented (2026-12-08, checks V1 and V2 in T05)
 - Date: 2026-12-08
 - Constitution: 1.0.0
 - Spec: [spec.md](spec.md) (Approved 2026-12-08)

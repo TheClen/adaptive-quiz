@@ -7,17 +7,26 @@ import buttons from "../styles/button.module.css";
 import styles from "./Home.module.css";
 import screen from "./Screen.module.css";
 
+/** The decorative progress segments behind the title: the first one lit (plan 002 §7). */
+const SEGMENTS = Array.from({ length: 10 }, (_, index) => index);
+
 /**
  * The home screen: what the app is, the AI notice, and one button per topic that
- * starts a session (AC-1.1, AC-1.2).
+ * starts a session (AC-1.1, AC-1.2). Laid out after the "Main" screen design:
+ * each topic gets a card, and its button a dot in the topic's colour.
  */
 export function Home({ onStart }: { readonly onStart: (topic: TopicId) => void }) {
   return (
     <section className={screen.screen} aria-labelledby="home-title">
-      <h1 id="home-title" className={screen.title} tabIndex={-1}>
+      <div className={styles.segments} aria-hidden="true">
+        {SEGMENTS.map((index) => (
+          <span key={index} className={styles.segment} data-lit={index === 0} />
+        ))}
+      </div>
+      <h1 id="home-title" className={styles.title} tabIndex={-1}>
         {APP_NAME}
       </h1>
-      <p className={screen.lead}>
+      <p className={styles.lead}>
         Answer 10 questions that get harder or easier with your answers, and see which concepts to
         review.
       </p>
@@ -29,10 +38,11 @@ export function Home({ onStart }: { readonly onStart: (topic: TopicId) => void }
       </h2>
       <ul className={styles.topics} aria-labelledby="topics-title">
         {TOPICS.map((topic) => (
-          <li key={topic}>
+          <li key={topic} className={styles.topic}>
             <button
               type="button"
-              className={buttons.primary}
+              className={[buttons.primary, styles.topicButton].join(" ")}
+              data-topic={topic}
               onClick={() => {
                 onStart(topic);
               }}
