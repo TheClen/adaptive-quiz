@@ -1,10 +1,11 @@
+/* The design system's TestResults (plan 002 §7). */
 .results {
   margin: 0 0 var(--space-5);
 }
 
 .summary {
   margin: 0 0 var(--space-3);
-  font-weight: 600;
+  font: var(--type-label);
 }
 
 /* Kept in the page, empty, so the live region exists before its first message. */
@@ -28,15 +29,11 @@
   gap: var(--space-1) var(--space-4);
   padding: var(--space-2) var(--space-4);
   background: var(--surface);
-  border: var(--border-width) solid var(--line);
+  border: var(--border-width) solid var(--line-strong);
   border-radius: var(--radius-md);
 }
 
-/* The "Passed" and "Failed" words carry the meaning; the border only reinforces it. */
-.test[data-passed="true"] {
-  border-color: var(--success);
-}
-
+/* The "Passed" and "Failed" words carry the meaning; colours only reinforce it. */
 .test[data-passed="false"] {
   border-color: var(--danger);
   background: var(--danger-soft);
@@ -52,8 +49,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  font: var(--type-small);
-  font-weight: 600;
+  font: var(--type-hud);
   white-space: nowrap;
 }
 
@@ -71,6 +67,8 @@
 
 .reason {
   flex-basis: 100%;
-  font: var(--type-code);
+  color: var(--ink);
+  font: var(--type-hud);
+  font-weight: 400;
   overflow-wrap: anywhere;
 }

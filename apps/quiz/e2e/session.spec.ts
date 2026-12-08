@@ -14,7 +14,7 @@ import {
   tabTo,
 } from "./support/keyboard.js";
 import { mockQuizApi } from "./support/mockApi.js";
-import { themeToggle } from "./support/theme.js";
+import { expectThemeControlAndNoKeyHints } from "./support/theme.js";
 
 const TOPIC_LABELS = { javascript: "JavaScript", react: "React" } as const;
 
@@ -104,7 +104,7 @@ for (const fixture of [javascript, react] satisfies QuizFixture[]) {
 
     await page.goto("/");
     await expect(screenHeading(page, "Adaptive Quiz")).toBeVisible();
-    await expect(themeToggle(page)).toBeVisible();
+    await expectThemeControlAndNoKeyHints(page);
     await expectNoAxeViolations(page, "home");
     await pressButton(page, topic);
 
@@ -120,7 +120,7 @@ for (const fixture of [javascript, react] satisfies QuizFixture[]) {
       );
       if (position <= 4) {
         // One scan per question kind: single, multiple, then code.
-        await expect(themeToggle(page)).toBeVisible();
+        await expectThemeControlAndNoKeyHints(page);
         await expectNoAxeViolations(page, `question ${String(position)}`);
       }
 
@@ -137,7 +137,7 @@ for (const fixture of [javascript, react] satisfies QuizFixture[]) {
         await expect(page.getByText(review?.summary ?? "")).toBeVisible();
       }
       if (position <= 4) {
-        await expect(themeToggle(page)).toBeVisible();
+        await expectThemeControlAndNoKeyHints(page);
         await expectNoAxeViolations(page, `feedback ${String(position)}`);
       }
       await pressButton(page, position === 10 ? "See your results" : "Next question");
@@ -149,7 +149,7 @@ for (const fixture of [javascript, react] satisfies QuizFixture[]) {
     for (const position of WRONG_POSITIONS) {
       await expect(toReview).toContainText(fixture.questions[position - 1]?.conceptLabel ?? "");
     }
-    await expect(themeToggle(page)).toBeVisible();
+    await expectThemeControlAndNoKeyHints(page);
     await expectNoAxeViolations(page, "summary");
     expect([...origins]).toEqual([new URL(page.url()).origin]);
     expect(cspViolations).toEqual([]);

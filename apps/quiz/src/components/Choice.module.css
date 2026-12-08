@@ -1,3 +1,4 @@
+/* The design system's ChoiceList (plan 002 §7), without key hints (AC-1.4). */
 .fieldset {
   min-width: 0;
   margin: 0 0 var(--space-5);
@@ -11,9 +12,13 @@
   font: var(--type-heading);
 }
 
+/* An eyebrow: "Select all that apply" keeps its words, shown in capitals. */
 .instruction {
   margin: 0 0 var(--space-3);
-  font-weight: 600;
+  color: var(--ink-muted);
+  font: var(--type-eyebrow);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
 }
 
 .options {
@@ -23,26 +28,31 @@
 
 .option {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-3);
+  min-height: var(--control-height);
   padding: var(--space-3) var(--space-4);
   background: var(--surface);
   border: var(--border-width) solid var(--line-strong);
   border-radius: var(--radius-md);
   cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
 }
 
 .option:hover {
-  border-color: var(--accent);
+  background: var(--surface-raised);
 }
 
-/* The native control shows the state; the border and background only reinforce it. */
+/* The native control shows the state; the fill and the 2px edge reinforce it. */
 .option:has(.input:checked) {
   background: var(--accent-soft);
   border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  box-shadow: inset 0 0 0 calc(var(--selected-width) - var(--border-width)) var(--accent);
 }
 
+/* The whole row shows the focus ring instead of the small control. */
 .option:has(.input:focus-visible) {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
@@ -52,11 +62,16 @@
   flex: none;
   width: 1.125rem;
   height: 1.125rem;
-  margin: 0.1875rem 0 0;
+  margin: 0;
   accent-color: var(--accent);
 }
 
-/* The whole row shows the focus ring instead of the small control. */
 .input:focus-visible {
   outline: none;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

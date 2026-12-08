@@ -10,10 +10,7 @@
   gap: var(--space-4);
 }
 
-/* Inert while tests run, but still visible and focusable. */
-.actions > [aria-disabled="true"],
-.actions > [aria-disabled="true"]:hover {
-  border-color: var(--line-strong);
-  color: var(--ink-muted);
+/* Inert while tests run, but still visible and focusable (button.module.css). */
+.actions > [aria-disabled="true"] {
   cursor: progress;
 }

@@ -63,7 +63,7 @@ export function ChoiceOption({
           onChange(event.target.checked);
         }}
       />
-      <span>{text}</span>
+      <span className={styles.text}>{text}</span>
     </label>
   );
 }

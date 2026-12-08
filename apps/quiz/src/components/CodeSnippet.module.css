@@ -1,4 +1,4 @@
-/* Token colours come from the shared code tokens. */
+/* The design system's CodeSnippet (plan 002 §7). Token colours come from the shared code tokens. */
 .snippet {
   composes: tokens from "../styles/codeTokens.module.css";
 

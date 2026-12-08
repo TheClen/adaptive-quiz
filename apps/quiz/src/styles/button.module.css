@@ -1,31 +1,54 @@
+/* The design system's Button (plan 002 §7): pills, at least control-height tall. */
 .primary,
 .secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
   min-height: var(--control-height);
-  padding: var(--space-2) var(--space-5);
-  border: var(--border-width) solid var(--accent);
-  border-radius: var(--radius-md);
-  font-weight: 600;
+  padding: 0 var(--space-5);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font: var(--type-label);
   cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    transform 120ms ease;
 }
 
+.primary:active,
+.secondary:active {
+  transform: translateY(1px);
+}
+
+/* Moves the quiz forward: once per screen. */
 .primary {
+  border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
 }
 
 .primary:hover {
-  background: var(--accent-hover);
   border-color: var(--accent-hover);
-}
-
-.secondary {
-  background: var(--surface);
-  color: var(--accent);
+  background: var(--accent-hover);
 }
 
 .secondary:hover {
-  background: var(--bg);
+  background: var(--surface-raised);
+}
+
+/* Inert but focusable: a hint beside it says what is missing (plan 001 §13.3). */
+.primary[aria-disabled="true"],
+.primary[aria-disabled="true"]:hover,
+.secondary[aria-disabled="true"],
+.secondary[aria-disabled="true"]:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+  transform: none;
 }

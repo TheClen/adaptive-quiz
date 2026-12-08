@@ -1,11 +1,11 @@
-/* Token colours come from the shared code tokens. */
+/* The design system's CodeEditor (plan 002 §7). Token colours come from the shared code tokens. */
 .field {
   margin: 0 0 var(--space-5);
 }
 
 .label {
   margin-bottom: var(--space-2);
-  font-weight: 600;
+  font: var(--type-label);
 }
 
 .editor {
@@ -17,13 +17,14 @@
  * theme, which uses a single generated class.
  */
 .editor :global(.cm-editor) {
+  overflow: hidden;
   background: var(--code-bg);
   border: var(--border-width) solid var(--line-strong);
   border-radius: var(--radius-md);
   color: var(--code-ink);
 }
 
-/* The design-system focus ring, in place of CodeMirror's dotted outline (plan §13.3). */
+/* The focus ring wraps the whole frame, in place of CodeMirror's dotted outline. */
 .editor :global(.cm-editor.cm-focused) {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
@@ -37,13 +38,27 @@
 
 .editor :global(.cm-content) {
   padding: var(--space-3) 0;
+  caret-color: var(--accent);
+}
+
+.editor :global(.cm-cursor) {
+  border-left-color: var(--accent);
 }
 
 .editor :global(.cm-gutters) {
   background: var(--code-bg);
   border-right: var(--border-width) solid var(--line);
-  border-radius: var(--radius-md) 0 0 var(--radius-md);
   color: var(--ink-muted);
+}
+
+.editor :global(.cm-activeLineGutter),
+.editor :global(.cm-activeLine) {
+  background: transparent;
+}
+
+.editor :global(.cm-selectionBackground),
+.editor :global(.cm-focused .cm-selectionBackground) {
+  background: var(--accent-soft);
 }
 
 .editor :global(.cm-content[aria-readonly="true"]) {
