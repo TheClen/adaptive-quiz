@@ -1,0 +1,48 @@
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin: 0 0 var(--space-6);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+  /* The only use of this shadow in the app (plan 002 §7). */
+  box-shadow: var(--shadow-pop);
+}
+
+.text {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-muted);
+  font: var(--type-eyebrow);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font: var(--type-title);
+  letter-spacing: var(--type-title-tracking);
+}
+
+.lead {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-muted);
+  font: var(--type-lead);
+}
+
+.number {
+  margin: 0;
+  font: var(--type-score);
+  letter-spacing: var(--type-score-tracking);
+}
+
+.total {
+  color: var(--ink-muted);
+}

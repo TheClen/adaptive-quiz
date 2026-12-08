@@ -1,25 +1,15 @@
 .concepts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-4);
   margin: 0 0 var(--space-6);
 }
 
 .list {
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-5);
   background: var(--surface);
   border: var(--border-width) solid var(--line);
-  border-top-width: 4px;
   border-radius: var(--radius-md);
-}
-
-/* The heading and its icon carry the meaning; the top border only reinforces it. */
-.list[data-correct="true"] {
-  border-top-color: var(--success);
-}
-
-.list[data-correct="false"] {
-  border-top-color: var(--danger);
 }
 
 .listTitle {
@@ -30,9 +20,9 @@
   font: var(--type-heading);
 }
 
+/* The heading's words carry the meaning; the icon's colour only reinforces it. */
 .listIcon {
   flex: none;
-  font-size: 0.875em;
 }
 
 .list[data-correct="true"] .listIcon {
@@ -43,13 +33,21 @@
   color: var(--danger);
 }
 
+/* Concept names are mono pills, as written by the catalogue (ConceptList). */
 .items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin: 0;
-  padding-left: var(--space-5);
+  padding: 0;
+  list-style: none;
 }
 
-.items li + li {
-  margin-top: var(--space-1);
+.items li {
+  padding: 0.125rem var(--space-3);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font: 400 0.8125rem/1.25rem var(--font-mono);
 }
 
 .empty {

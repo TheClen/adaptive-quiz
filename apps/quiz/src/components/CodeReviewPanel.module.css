@@ -28,7 +28,7 @@
 
 .comments {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin: 0 0 var(--space-3);
   padding: 0;
   list-style: none;
@@ -39,10 +39,12 @@
   gap: var(--space-1);
 }
 
+/* Each aspect is an uppercase mono eyebrow in `accent` (CodeReviewPanel). */
 .aspect {
-  font: var(--type-small);
-  font-weight: 600;
-  color: var(--ink-muted);
+  color: var(--accent);
+  font: var(--type-eyebrow);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
 }
 
 .notice {
