@@ -12,7 +12,7 @@ This document records the manual checks of plan §11.3. The project owner runs t
 | --- | --- | --- | --- |
 | V1 | Visual review against the screen designs | T05 | Passed (2026-12-08) |
 | V2 | Keyboard pass with a visible focus indicator | T05 | Passed (2026-12-08) |
-| V1 | Visual review of the home screen with its topic cards (AC-1.5) | T06 | Not run |
+| V1 | Visual review of the home screen with its topic cards (AC-1.5) | T06 | Passed (2026-12-08) |
 
 ## V1 — Visual review against the screen designs
 
@@ -46,6 +46,7 @@ Every screen passes every point of the checklist in both themes and at both widt
 | Date | Run by | Deployment | Themes | Widths | Result |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-08 | Project owner | Preview of pull request #44, commit a4c1973 | Dark and light | 1440 px and 1024 px | Passed |
+| 2026-12-08 | Project owner | Preview of pull request #47, commit 97a8130, home screen only (T06) | Dark and light | 1440 px and 1024 px | Passed |
 
 ## V2 — Keyboard pass with a visible focus indicator
 
