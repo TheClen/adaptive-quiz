@@ -1,6 +1,6 @@
 # Plan 002 — Visual design system
 
-- Status: Approved (2026-12-08), §5 amended and approved (2026-12-08, font subsets), implemented (2026-12-08, checks V1 and V2 in T05)
+- Status: Approved (2026-12-08), §5 amended and approved (2026-12-08, font subsets), implemented (2026-12-08, checks V1 and V2 in T05), §7 amended and approved (2026-12-08, home without topic cards)
 - Date: 2026-12-08
 - Constitution: 1.0.0
 - Spec: [spec.md](spec.md) (Approved 2026-12-08)
@@ -174,7 +174,7 @@ Each app component is restyled after the component of the same role in the desig
 | Concept lists of `Summary` | `ConceptList` | Two cards, mastered and to review, with their existing empty-state sentences. |
 | `LoadingState` | `LoadingState` | Three blinking dots replace the spinner, static under reduced motion. The message stays. |
 | AI notice of `Home`, `ErrorState` | `Notice` | New `Notice` component with the `notice` and `danger` tones. |
-| `Home` | Screen design "Main" | Title in `display`, lead, notice, then one card per topic. The topic buttons keep their names ("JavaScript", "React") and gain their topic colour mark. A decorative segment pattern sits behind the title. |
+| `Home` | Screen design "Main" | Title in `display`, lead, notice, then the topic buttons in a row, with no card around them (amended 2026-12-08: the project owner removed the cards of the design). The topic buttons keep their names ("JavaScript", "React") and gain their topic colour mark. A decorative segment pattern sits behind the title. |
 | `Question`, `Feedback`, `CodeFeedback`, `Summary`, `ErrorState` | Screen designs of the same name | Layout, spacing and order of the designs, with the app's own text. |
 
 ## 8. Accessibility
