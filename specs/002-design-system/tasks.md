@@ -1,6 +1,6 @@
 # Tasks 002 — Visual design system
 
-- Status: Approved (2026-12-08)
+- Status: Approved (2026-12-08), T01 amended and approved (2026-12-08, font subsets)
 - Date: 2026-12-08
 - Constitution: 1.0.0
 - Spec: [spec.md](spec.md) (Approved 2026-12-08)
@@ -44,7 +44,7 @@ The tasks run one after the other. T03 and T04 touch different files but share t
   - `apps/quiz/src/styles/tokens.css` rewritten from `design-reference/tokens.json`: dark values on `:root` and `[data-theme="dark"]`, light values on `[data-theme="light"]`, `color-scheme` in each, and the shared tokens of plan §4.2 to §4.4 in `rem`;
   - every CSS Module moved to the new token names, with no `--color-*`, `--font-size-*` or `--line-height-*` name left;
   - `global.css` on the new tokens: `font: var(--type-body)`, the `:focus-visible` rule on `--focus-ring`, and the reduced-motion rule of plan §8;
-  - `@fontsource-variable/geist` and `@fontsource-variable/jetbrains-mono` added at exact versions, their Latin subsets imported in `main.tsx`;
+  - `@fontsource-variable/geist` and `@fontsource-variable/jetbrains-mono` added at exact versions, their `index.css` imported in `main.tsx`, so that the browser downloads only the Latin subset (plan §5);
   - `data-theme="dark"` on `<html>` in `index.html`.
 - **Done when:**
   - the app renders in the dark theme with the design system's colours and fonts; components keep their current shapes until T03 and T04;

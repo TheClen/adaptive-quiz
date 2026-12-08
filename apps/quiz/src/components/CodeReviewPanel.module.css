@@ -1,14 +1,14 @@
 .panel {
   margin: var(--space-6) 0;
   padding: var(--space-4) var(--space-5);
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius);
+  background: var(--surface);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-md);
 }
 
 .heading {
   margin: 0 0 var(--space-3);
-  font-size: var(--font-size-large);
+  font: var(--type-heading);
 }
 
 .loading {
@@ -44,13 +44,13 @@
 }
 
 .aspect {
-  font-size: var(--font-size-small);
+  font: var(--type-small);
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
 }
 
 .notice {
   margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-small);
+  color: var(--ink-muted);
+  font: var(--type-small);
 }
