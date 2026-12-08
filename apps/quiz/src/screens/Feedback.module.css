@@ -1,23 +1,3 @@
-.verdict {
-  composes: title from "./Screen.module.css";
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.verdictIcon {
-  flex: none;
-  font-size: 0.875em;
-}
-
-.verdict[data-correct="true"] .verdictIcon {
-  color: var(--success);
-}
-
-.verdict[data-correct="false"] .verdictIcon {
-  color: var(--danger);
-}
-
 .heading {
   margin: var(--space-6) 0 var(--space-3);
   font: var(--type-heading);
@@ -39,11 +19,11 @@
   gap: var(--space-2) var(--space-4);
   padding: var(--space-3) var(--space-4);
   background: var(--surface);
-  border: var(--border-width) solid var(--line);
+  border: var(--border-width) solid var(--line-strong);
   border-radius: var(--radius-md);
 }
 
-/* The "Correct answer" tag carries the meaning; the border only reinforces it. */
+/* The "Correct answer" tag carries the meaning; the edge only reinforces it. */
 .option[data-correct="true"] {
   background: var(--success-soft);
   border-color: var(--success);
@@ -65,18 +45,14 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 0 var(--space-2);
-  border: var(--border-width) solid var(--line);
-  border-radius: var(--radius-sm);
+  min-height: 1.5rem;
+  padding: 0 var(--space-3);
   background: var(--surface);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-pill);
   color: var(--ink);
-  font: var(--type-small);
-  font-weight: 600;
+  font: 600 0.8125rem/1 var(--font-sans);
   white-space: nowrap;
-}
-
-.tag .tagIcon {
-  color: var(--danger);
 }
 
 .correctTag {
@@ -85,8 +61,15 @@
   color: var(--success);
 }
 
-.correctTag .tagIcon {
-  color: var(--success);
+/* The visitor's wrong choice is only tagged, in `danger` (AnswerReview). */
+.wrongTag {
+  composes: tag;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.tagIcon {
+  flex: none;
 }
 
 .explanation {

@@ -1,0 +1,36 @@
+/* A pill on its own line: the level change sits below it. */
+.verdict {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) var(--space-5) var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 2px solid;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font: var(--type-title);
+  letter-spacing: var(--type-title-tracking);
+}
+
+.verdict[data-correct="true"] {
+  border-color: var(--success);
+}
+
+.verdict[data-correct="false"] {
+  border-color: var(--danger);
+}
+
+.icon {
+  flex: none;
+}
+
+.verdict[data-correct="true"] .icon {
+  color: var(--success);
+}
+
+.verdict[data-correct="false"] .icon {
+  color: var(--danger);
+}

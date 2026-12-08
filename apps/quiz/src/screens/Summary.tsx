@@ -1,8 +1,9 @@
-import { type Concept, MAX_LEVEL, summarize } from "@ai-in-learning/core";
-import { SESSION_LENGTH, type SessionState, type TopicId } from "@ai-in-learning/shared-types";
+import { type Concept, summarize } from "@ai-in-learning/core";
+import type { SessionState, TopicId } from "@ai-in-learning/shared-types";
 
 import { otherTopic, TOPIC_LABELS } from "../app/topics.js";
 import { LevelChart } from "../components/LevelChart.js";
+import { ScoreCard } from "../components/ScoreCard.js";
 import { VerdictIcon } from "../components/VerdictIcon.js";
 import buttons from "../styles/button.module.css";
 import screen from "./Screen.module.css";
@@ -18,7 +19,7 @@ export function Summary({
   session,
   onStart,
 }: {
-  /** A complete session: {@link SESSION_LENGTH} answers. */
+  /** A complete session, with every answer. */
   readonly session: SessionState;
   /** Starts a new session on `topic`. */
   readonly onStart: (topic: TopicId) => void;
@@ -29,13 +30,12 @@ export function Summary({
 
   return (
     <section className={screen.screen} aria-labelledby="summary-title">
-      <p className={screen.muted}>{TOPIC_LABELS[topic]} quiz complete</p>
-      <h1 id="summary-title" className={screen.title} tabIndex={-1}>
-        {summary.score} out of {SESSION_LENGTH} correct
-      </h1>
-      <p className={screen.lead}>
-        You finished at level {summary.finalLevel}/{MAX_LEVEL}.
-      </p>
+      <ScoreCard
+        id="summary-title"
+        topic={topic}
+        score={summary.score}
+        finalLevel={summary.finalLevel}
+      />
 
       <LevelChart history={summary.levelHistory} />
 

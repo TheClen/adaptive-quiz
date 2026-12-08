@@ -30,7 +30,11 @@ export function LevelChangeNotice({
 }) {
   const message = levelChangeMessage(change, level);
   return (
-    <p role="status" className={message === null ? styles.empty : styles.notice}>
+    <p
+      role="status"
+      className={message === null ? styles.empty : styles.notice}
+      data-change={change}
+    >
       {message === null ? null : (
         <>
           <span className={styles.arrow} aria-hidden="true">

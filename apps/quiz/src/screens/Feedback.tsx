@@ -4,6 +4,7 @@ import type { Level, NextQuestionResponse, OptionId } from "@ai-in-learning/shar
 import type { ChoiceQuestion } from "../app/sessionReducer.js";
 import { CodeSnippet } from "../components/CodeSnippet.js";
 import { LevelChangeNotice } from "../components/LevelChangeNotice.js";
+import { Verdict } from "../components/Verdict.js";
 import { VerdictIcon } from "../components/VerdictIcon.js";
 import buttons from "../styles/button.module.css";
 import styles from "./Feedback.module.css";
@@ -46,10 +47,7 @@ export function Feedback({
       <p className={screen.muted}>
         Question {question.position} · {question.conceptLabel}
       </p>
-      <h1 id="feedback-title" className={styles.verdict} data-correct={correct} tabIndex={-1}>
-        <VerdictIcon correct={correct} className={styles.verdictIcon} />
-        {correct ? "Correct" : "Incorrect"}
-      </h1>
+      <Verdict id="feedback-title" correct={correct} />
       <LevelChangeNotice change={levelChange} level={level} />
 
       <p className={screen.lead}>{content.prompt}</p>
@@ -71,7 +69,7 @@ export function Feedback({
                   </span>
                 ) : null}
                 {isSelected ? (
-                  <span className={styles.tag}>
+                  <span className={isCorrect ? styles.tag : styles.wrongTag}>
                     {isCorrect ? null : <VerdictIcon correct={false} className={styles.tagIcon} />}
                     Your answer
                   </span>
